@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Content and generator checks for Panthers Help Panthers. Run: node tools/validate.js
    Loads the same data files the game loads (order taken from index.html) in a sandbox, then checks
-   references, sensitivity, text limits, placeholders, Claw coverage and the seeded story generator. */
+   references, sensitivity, text limits, placeholders, Paw coverage and the seeded story generator. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
@@ -25,11 +25,11 @@ for (const s of SCENES) if (!fs.existsSync(path.join(root, 'art/scenes', s + '_t
 for (const id of db.clawOrder) if (!fs.existsSync(path.join(root, 'art/icons', id + '.webp'))) errors.push('Missing emblem ' + id);
 const today = new Date().toISOString().slice(0, 10);
 
-// ---- Claws, characters ----
-if (db.clawOrder.length !== 5) err('Expected 5 Claws, found ' + db.clawOrder.length);
+// ---- Paws, characters ----
+if (db.clawOrder.length !== 5) err('Expected 5 Paws, found ' + db.clawOrder.length);
 for (const c of Object.values(db.claws)) {
-  for (const k of ['name', 'emoji', 'motto', 'principle', 'outcome', 'discuss']) if (!c[k]) err(`Claw ${c.id}: missing ${k}`);
-  if (!c.reflect || c.reflect.opts.length < 2 || c.reflect.opts.length > 4) err(`Claw ${c.id}: reflect needs 2-4 options`);
+  for (const k of ['name', 'emoji', 'motto', 'principle', 'outcome', 'discuss']) if (!c[k]) err(`Paw ${c.id}: missing ${k}`);
+  if (!c.reflect || c.reflect.opts.length < 2 || c.reflect.opts.length > 4) err(`Paw ${c.id}: reflect needs 2-4 options`);
 }
 const chars = Object.values(db.chars);
 if (chars.length !== 8) err('Expected 8 characters, found ' + chars.length);
@@ -112,7 +112,7 @@ for (const sc of Object.values(db.scenarios)) {
   if (!SCENES.has(sc.scene)) err(`${W}: scene must be one of ${[...SCENES].join(', ')}`);
   for (const id of sc.res || []) { used.res.add(id); if (!db.resources[id] || db.resources[id].status !== 'verified') err(`${W}: resource ${id} missing or unverified`); }
 }
-for (const id of db.clawOrder) if (!(byClaw[id] || []).length) err(`Claw ${id} has no standard scenario`); else if (byClaw[id].length < 2) warn(`Claw ${id} has only one scenario`);
+for (const id of db.clawOrder) if (!(byClaw[id] || []).length) err(`Paw ${id} has no standard scenario`); else if (byClaw[id].length < 2) warn(`Paw ${id} has only one scenario`);
 for (const c of chars) if (!used.chars.has(c.id)) err(`Character ${c.id} has no scenario`);
 for (const id of Object.keys(db.research)) if (!used.src.has(id) && db.research[id].kind !== 'hypothesis') warn(`Source ${id} is not cited in any scenario`);
 
@@ -125,7 +125,7 @@ for (let seed = 1; seed <= 5000; seed++) {
   if (JSON.stringify(p) !== JSON.stringify(p2)) { err('Generator: not deterministic for seed ' + seed); break; }
   const scs = p.ids.map(id => db.scenarios[id]);
   if (scs.length !== 5) err('Generator: plan length ' + scs.length);
-  if (new Set(scs.map(s => s.claw)).size !== 5) err('Generator: duplicate Claw for seed ' + seed);
+  if (new Set(scs.map(s => s.claw)).size !== 5) err('Generator: duplicate Paw for seed ' + seed);
   if (new Set(scs.map(s => s.who)).size !== 5) err('Generator: repeated character for seed ' + seed);
   seen.add([...p.ids].sort().join('|'));
   primaries[scs[0].who] = (primaries[scs[0].who] || 0) + 1;

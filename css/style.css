@@ -70,8 +70,9 @@ body.home .bg { opacity: 1; }
 
 /* ---------- the conversation: figure above (portrait) or beside (landscape) a frosted sheet ---------- */
 .scene { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 1120px; margin: 0 auto; }
-.cast { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; container-type: size; transition: opacity .3s; }
-.cast.dim { opacity: .88; }
+.cast { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; container-type: size; transition: filter .3s; }
+/* not speaking: slightly muted, never see-through */
+.cast.dim { filter: saturate(.82) brightness(.97); }
 .fig { height: 100%; max-height: 520px; display: flex; align-items: flex-end; justify-content: center; }
 .fig img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
 .medal { position: relative; width: min(78cqh, 260px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, rgba(255,255,255,.85) 55%, rgba(255,255,255,.55) 100%); border: 2px solid rgba(17,17,17,.18); box-shadow: 0 10px 40px rgba(0,0,0,.12); }
@@ -227,7 +228,7 @@ input[type=text] { width: 100%; font: 400 1rem var(--font); padding: 10px 12px; 
   .emo { font-size: min(44cqh, 180px); }
 }
 
-/* ---------- painted portraits and Claw emblems ---------- */
+/* ---------- painted portraits and Paw emblems ---------- */
 .cicon { display: inline-block; width: 1.25em; height: 1.25em; object-fit: contain; vertical-align: -.25em; }
 .dots .cicon { width: 20px; height: 20px; vertical-align: 0; }
 .opt .cicon { width: 1.8em; height: 1.8em; flex: none; }
@@ -235,5 +236,5 @@ input[type=text] { width: 100%; font: 400 1rem var(--font); padding: 10px 12px; 
 .fig img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.18)); }
 .face { position: relative; }
 .face img.facecrop { position: absolute; width: 270%; max-width: none; left: 50%; top: -1%; transform: translateX(-50%); }
-.cast { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
-@media (min-aspect-ratio: 1/1) and (min-width: 760px) { .cast { -webkit-mask-image: none; mask-image: none; } }
+/* Portraits stay fully solid through head and shoulders; only the chest and arms fade into the scene. */
+.fig img { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.72) 80%, rgba(0,0,0,.2) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.72) 80%, rgba(0,0,0,.2) 100%); }

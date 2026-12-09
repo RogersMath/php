@@ -8,8 +8,8 @@ An independent project by Jesse Rogers. It is not an official Palm Beach State C
 
 Open `index.html` from any static host (GitHub Pages works as is). Nothing to build or install.
 
-- Full story: five friends, one for each Claw, with a different cast and order each time.
-- One Claw: `index.html#claw-learning` (also `purpose`, `persistence`, `connection`, `opportunity`). Add a name to pick the friend: `#claw-learning-tuan`.
+- Full story: five friends, one for each Paw, with a different cast and order each time.
+- One Paw: `index.html#paw-learning` (also `purpose`, `persistence`, `connection`, `opportunity`). Add a name to pick the friend: `#paw-learning-tuan`.
 - Replay a story: `index.html#story-CODE`, using the story code shown in the menu.
 
 ## How it's built
@@ -22,13 +22,13 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `js/story.js` | Seeded randomness and cast selection (no DOM, so the validator can run it) |
 | `js/app.js` | Screens, encounters, menus, saved progress, no-scroll fitting |
 | `data/config.js` | Guide placeholder and portrait switch |
-| `data/claws.js` | The five Claws, reflection prompts, instructor notes |
+| `data/claws.js` | The five Paws, reflection prompts, instructor notes |
 | `data/characters.js` | The eight friends |
 | `data/scenarios/*.js` | One file per conversation |
 | `data/resources.js` | Verified official links, with dates |
 | `data/research.js` | Research library in AMA style, with limits and a design hypothesis |
 | `css/style.css` | Look and layout |
-| `art/` | Title painting, campus scenes, portraits (`portraits/pc_<id>_<mood>.webp`), Claw emblems |
+| `art/` | Title painting, campus scenes, portraits (`portraits/pc_<id>_<mood>.webp`), Paw emblems |
 | `tools/validate.js` | Content and generator checks |
 | `tests/e2e.py` | Browser checks at five screen sizes, keyboard-only, axe-core |
 

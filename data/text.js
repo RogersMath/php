@@ -11,11 +11,11 @@ PC.texts({
     { s: 'guide', t: 'You didn’t need all the answers. You listened, asked good questions and helped each friend find the people who do know.' },
     { s: 'guide', t: 'That’s the whole idea. Panthers help Panthers.' }
   ],
-  instructorsIntro: 'Panthers Help Panthers is a free, five-part story game. Students help classmates with real college problems, and a guide points them to official PBSC pages. Each Claw also works on its own.',
+  instructorsIntro: 'Panthers Help Panthers is a free, five-part story game. Students help classmates with real college problems, and a guide points them to official PBSC pages. Each Paw also works on its own.',
   instructorsPoints: [
     'No login and no accounts. Nothing a student does leaves their browser.',
-    'One Claw takes about 6 to 8 minutes. The full story takes about 35.',
-    'Each Claw has its own link, so you can assign just the one that fits your class.',
+    'One Paw takes about 6 to 8 minutes. The full story takes about 35.',
+    'Each Paw has its own link, so you can assign just the one that fits your class.',
     'There are no scores or grades. Wrong advice gets gentle feedback and another try.',
     'Works with a keyboard, a screen reader or a phone, with no time limits.'
   ],

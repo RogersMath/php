@@ -1,4 +1,4 @@
-/* The five Claws. Each one is a principle, not a fixed set of questions.
+/* The five Paws (the file and the 'claw' field keep their old internal name). Each one is a principle, not a fixed set of questions.
    outcome and discuss are for instructors; reflect runs after each conversation and is never graded. */
 PC.claw({
   id: 'purpose', n: 1, name: 'Purpose', emoji: '🧭', motto: 'Know where you’re going.',

@@ -150,7 +150,7 @@ with sync_playwright() as pw:
     ctx = browser.new_context(viewport={'width': 360, 'height': 640}, reduced_motion='reduce')
     page = ctx.new_page()
     singles = {}
-    for link in ['claw-purpose', 'claw-learning-tuan', 'claw/persistence/grace', 'claw-connection-rafa', 'claw-opportunity-nate']:
+    for link in ['paw-purpose', 'paw-learning-tuan', 'claw/persistence/grace', 'claw-connection-rafa', 'claw-opportunity-nate']:
         page.goto('about:blank'); page.goto(BASE + '#/' + link); page.wait_for_selector('.scene')
         singles[link] = page.evaluate('PC.debug.run.ids[0]')
         for _ in range(200):

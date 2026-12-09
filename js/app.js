@@ -11,7 +11,7 @@
   const clawOf = id => db.claws[id];
   const MOOD_BADGE = { neutral: '🙂', worried: '😟', doubtful: '🤨', hopeful: '😊' };
   const portrait = (id, mood) => ST.fill(cfg().portraitPath, { id, mood: mood || 'neutral' });
-  // Claw emblem (decorative; the Claw's name is always in the text beside it)
+  // Paw emblem (decorative; the Paw's name is always in the text beside it)
   const clawIcon = id => { const c = clawOf(id);
     const img = h('img', { class: 'cicon', src: 'art/icons/' + id + '.webp', alt: '', 'aria-hidden': 'true', decoding: 'async' });
     img.addEventListener('error', () => img.replaceWith(h('span', { 'aria-hidden': 'true' }, c.emoji)), { once: true });
@@ -90,7 +90,7 @@
     if (run) {
       const n = run.ids.length, i = enc && enc.i != null ? enc.i : run.i;
       const sc = db.scenarios[run.ids[Math.min(i, n - 1)]];
-      const label = run.mode === 'single' ? 'One Claw: ' + clawOf(sc.claw).name : 'Friend ' + (Math.min(i, n - 1) + 1) + ' of ' + n + ': ' + clawOf(sc.claw).name;
+      const label = run.mode === 'single' ? 'One Paw: ' + clawOf(sc.claw).name : 'Friend ' + (Math.min(i, n - 1) + 1) + ' of ' + n + ': ' + clawOf(sc.claw).name;
       prog = h('div', { class: 'prog' },
         h('ol', { class: 'dots', 'aria-hidden': 'true' }, run.ids.map((id, k) => h('li', { class: k < i ? 'done' : k === i ? 'now' : '' }, clawIcon(db.scenarios[id].claw)))),
         h('span', { class: 'plabel' }, label));
@@ -120,7 +120,7 @@
     if (s === 'guide') return h('div', { class: 'who guide' }, h('span', { class: 'face', 'aria-hidden': 'true' }, cfg().guide.emoji),
       h('span', { class: 'wn' }, h('b', null, cfg().guide.name), h('span', null, cfg().guide.role)));
     const c = ch(s);
-    const role = enc && enc.sc && enc.sc.claw ? 'Friend · ' + clawOf(enc.sc.claw).name + ' Claw' : 'Friend';
+    const role = enc && enc.sc && enc.sc.claw ? 'Friend · ' + clawOf(enc.sc.claw).name + ' Paw' : 'Friend';
     return h('div', { class: 'who' }, face(s), h('span', { class: 'wn' }, h('b', null, c.short), h('span', null, role)));
   }
   function render(beat, body, acts, o = {}) {
@@ -252,11 +252,11 @@
     const acts = h('div', { class: 'acts' }, btn('Skip', finishEncounter, { kind: 'plain' }));
     askIt();
     const panel = h('div', { class: 'glass panel-in' },
-      h('p', { class: 'kicker' }, clawIcon(c.id), 'The ' + c.name + ' Claw'),
+      h('p', { class: 'kicker' }, clawIcon(c.id), 'The ' + c.name + ' Paw'),
       h('h1', { class: 'h' }, c.motto),
       h('p', { class: 'lede' }, c.principle),
       box, acts);
-    screen(h('div', { class: 'panel-screen' }, panel), { announce: c.name + ' Claw complete.' });
+    screen(h('div', { class: 'panel-screen' }, panel), { announce: c.name + ' Paw complete.' });
     fit(panel, box.querySelector('ul.opts'), 'Choices');
   }
   function finishEncounter() {
@@ -299,12 +299,12 @@
     const c = clawOf(enc.sc.claw);
     run = null; updateBar();
     screen(h('div', { class: 'panel-screen' }, h('div', { class: 'glass panel-in' },
-      h('p', { class: 'kicker' }, clawIcon(c.id), c.name + ' Claw complete'),
+      h('p', { class: 'kicker' }, clawIcon(c.id), c.name + ' Paw complete'),
       h('h1', { class: 'h' }, 'Nice work.'),
-      h('p', { class: 'lede' }, 'The full story has five friends, one for each Claw, and a different cast each time you play.'),
+      h('p', { class: 'lede' }, 'The full story has five friends, one for each Paw, and a different cast each time you play.'),
       h('div', { class: 'acts' },
         btn('Title screen', home, { kind: 'plain' }),
-        btn('Another Claw', openClawPicker),
+        btn('Another Paw', openClawPicker),
         btn('Play the full story', () => startFull(), { kind: 'go', icon: 'next' })))));
   }
   function allFound() {
@@ -354,7 +354,7 @@
       h('div', { class: 'vstack tacts' },
         cont,
         btn(saved && saved.done ? 'Start a new story' : cont ? 'New story' : 'Start a story', () => startFull(), { kind: cont ? '' : 'go', icon: cont ? null : 'next' }),
-        btn('Play one Claw', openClawPicker)),
+        btn('Play one Paw', openClawPicker)),
       h('div', { class: 'tlinks' },
         btn('For instructors', openInstructors, { kind: 'plain' }),
         btn('About', openAbout, { kind: 'plain' }),
@@ -364,7 +364,7 @@
 
   // ---------- dialogs ----------
   function openClawPicker() {
-    openDialog('Play one Claw', [h('p', { class: 'muted small' }, 'Each Claw is one conversation, about 6 to 8 minutes.'),
+    openDialog('Play one Paw', [h('p', { class: 'muted small' }, 'Each Paw is one conversation, about 6 to 8 minutes.'),
       ...db.clawOrder.map(id => { const c = clawOf(id);
         return h('button', { type: 'button', class: 'opt', onclick: () => { play('tap'); closeDialog(true); startSingle(id); } },
           clawIcon(c.id), h('span', null, h('b', null, c.name + '. '), c.motto)); })], { pack: true });
@@ -426,14 +426,14 @@
     db.clawOrder.forEach(id => { const c = clawOf(id);
       const people = Object.values(db.scenarios).filter(s => s.claw === id && s.level === 'standard').map(s => ch(s.who).short + ' (' + s.topic + ')');
       blocks.push(BREAK,
-        h('h3', null, clawIcon(c.id), ' Claw ' + c.n + ': ' + c.name + '. ', h('span', { class: 'muted' }, c.motto)),
+        h('h3', null, clawIcon(c.id), ' Paw ' + c.n + ': ' + c.name + '. ', h('span', { class: 'muted' }, c.motto)),
         h('p', null, h('b', null, 'Students practice: '), c.outcome),
         h('p', null, h('b', null, 'Possible friends: '), people.join(' or ')),
         h('p', null, h('b', null, 'Talk about it: '), c.discuss),
-        h('p', { class: 'small muted' }, 'Link: add ', h('code', null, '#claw-' + id), ' to the end of the game’s web address.'),
+        h('p', { class: 'small muted' }, 'Link: add ', h('code', null, '#paw-' + id), ' to the end of the game’s web address.'),
         h('div', { class: 'acts left' },
           btn('Play it now', () => { closeDialog(true); startSingle(id); }, { kind: 'go' }),
-          btn('Copy link', e => copyText(baseUrl() + '#claw-' + id, e.currentTarget), { iconBefore: 'copy' }))); });
+          btn('Copy link', e => copyText(baseUrl() + '#paw-' + id, e.currentTarget), { iconBefore: 'copy' }))); });
     openDialog('For instructors and staff', blocks, { pack: true });
   }
   function researchBlocks(s) {
@@ -463,12 +463,12 @@
   }
 
   // ---------- routing and boot ----------
-  // Links use plain #names so they survive being shared: #claw-learning, #claw-learning-tuan, #story-K3F9.
-  // The older #/claw/learning form still works.
+  // Links use plain #names so they survive being shared: #paw-learning, #paw-learning-tuan, #story-K3F9.
+  // Older #claw-learning and #/claw/learning links still work.
   function route() {
     const raw = location.hash.replace(/^#\/?/, '');
     const parts = raw.includes('/') ? raw.split('/') : raw.split('-');
-    if (parts[0] === 'claw' && db.claws[parts[1]]) return startSingle(parts[1], parts[2]);
+    if ((parts[0] === 'paw' || parts[0] === 'claw') && db.claws[parts[1]]) return startSingle(parts[1], parts[2]);
     if (parts[0] === 'story') { const s = ST.parseCode(parts[1]); if (s != null) { run = null; return startFull(s); } }
     home();
   }

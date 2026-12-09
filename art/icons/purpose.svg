@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- Purpose emblem: a target with an arrow in the bullseye. Ink style to match the other four emblems.
+       CC BY 4.0, made for Panthers Help Panthers by Jesse Rogers (AI-assisted). -->
+  <defs>
+    <!-- slight hand-inked wobble on every edge -->
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="faceLocal"><circle cx="0" cy="0" r="66"/></clipPath>
+    <!-- engraved shading: outer white band, on the side away from the arrow -->
+    <clipPath id="band">
+      <path fill-rule="evenodd" d="M72 88m-58 0a58 58 0 1 0 116 0a58 58 0 1 0 -116 0z M72 88m-44 0a44 44 0 1 0 88 0a44 44 0 1 0 -88 0z"/>
+    </clipPath>
+    <linearGradient id="fade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="shade"><rect width="160" height="160" fill="url(#fade)"/></mask>
+  </defs>
+  <g filter="url(#ink)" transform="translate(80 81) scale(.95) translate(-80 -80)">
+    <!-- target -->
+    <circle cx="72" cy="88" r="62" fill="#fff" stroke="#111" stroke-width="9"/>
+    <g clip-path="url(#band)" mask="url(#shade)" stroke="#111" stroke-width="2.3" stroke-linecap="round">
+      <path d="M-20 120L120 -20M-20 128L128 -20M-20 136L136 -20M-20 144L144 -20M-20 152L152 -20M-20 160L160 -20M-20 168L168 -20M-20 176L176 -20M-20 184L184 -20M-20 192L192 -20M-20 200L200 -20M-20 208L208 -20M-20 216L216 -20M-20 224L224 -20M-20 232L232 -20M-20 240L240 -20"/>
+    </g>
+    <circle cx="72" cy="88" r="40" fill="#fff" stroke="#111" stroke-width="8"/>
+    <circle cx="72" cy="88" r="19" fill="#111"/>
+    <!-- arrow, drawn pointing left from the bullseye, then turned up and to the right -->
+    <g transform="translate(72 88) rotate(-45)">
+      <!-- white halo keeps the shaft readable where it crosses the black rings -->
+      <line x1="6" y1="0" x2="80" y2="0" stroke="#fff" stroke-width="15" clip-path="url(#faceLocal)"/>
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#111" stroke-width="9"/>
+      <line x1="10" y1="0" x2="66" y2="0" stroke="#fff" stroke-width="3"/>
+      <!-- fletching -->
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" fill="#fff">
+        <path d="M68 -4 L81 -19 L104 -19 L96 -4 Z"/>
+        <path d="M68 4 L81 19 L104 19 L96 4 Z"/>
+      </g>
+      <g stroke="#111" stroke-width="1.8" stroke-linecap="round">
+        <path d="M78 -6 L86 -16 M85 -6 L93 -16 M92 -6 L99 -16"/>
+        <path d="M78 6 L86 16 M85 6 L93 16 M92 6 L99 16"/>
+      </g>
+      <!-- nock -->
+      <path d="M98 -6 L108 -6 L104 0 L108 6 L98 6 Z" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
