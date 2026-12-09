@@ -1,0 +1,50 @@
+PC.scenario({
+  id: 'opportunity-nate', claw: 'opportunity', who: 'nate', level: 'standard', scene: 'library',
+  title: 'It Doesn’t Count', topic: 'turning Navy experience into a résumé',
+  hook: 'thinks his five years in the Navy don’t count for an engineering internship',
+  intro: [
+    { s: 'narrator', t: 'Nate is staring at an internship posting on a library computer like it’s a puzzle with a piece missing.' },
+    { s: 'nate', m: 'neutral', t: 'Summer engineering internship. Electrical. It’s exactly what I want.' },
+    { s: 'nate', m: 'doubtful', t: 'But it asks for “relevant experience,” and I don’t have any. I was in the Navy for five years. That’s not engineering.' }
+  ],
+  meet: { s: 'nate', m: 'neutral', t: '{ref} said you might have some ideas. I’ll take them.' },
+  ask: { prompt: 'What do you want to ask Nate?', min: 2, qs: [
+    { id: 'navy', q: 'What did you do in the Navy?',
+      a: [{ s: 'nate', m: 'neutral', t: 'Aviation electronics technician. Troubleshot radar and navigation systems on aircraft. Read a lot of schematics. Nothing fancy.' }],
+      note: 'Spent five years troubleshooting aircraft radar and navigation electronics.' },
+    { id: 'lead', q: 'Were you ever in charge of anyone?',
+      a: [{ s: 'nate', m: 'neutral', t: 'I ran a team of four on night shift my last two years. Trained the new guys.' }],
+      note: 'Led a four-person night shift and trained new technicians.' },
+    { id: 'resume', q: 'How does your résumé describe all that?',
+      a: [{ s: 'nate', m: 'doubtful', t: 'Mostly Navy job codes and abbreviations. My buddy said it reads like a parts manual.' }],
+      note: 'His résumé is full of military jargon.' },
+    { id: 'people', q: 'Do you know any engineers?',
+      a: [{ s: 'nate', m: 'doubtful', t: 'Not really. And I don’t want to bug people I don’t know.' }],
+      note: 'Doesn’t know any engineers. Doesn’t want to bother anyone.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Nate?', opts: [
+    { id: 'translate', fit: 'best', t: 'Put your Navy work in plain words: troubleshooting, schematics, leading a team.',
+      r: [{ s: 'nate', m: 'doubtful', t: 'So just say it like a normal person?' }],
+      g: [{ s: 'guide', t: 'Exactly. “Troubleshot aircraft radar systems and led a four-person team” is relevant experience. Employers look for skills like critical thinking, leadership and teamwork.', src: ['nace'] },
+        { s: 'guide', t: 'PBSC’s career center helps with résumés. Military and Veterans Services helps veterans turn the skills they have into a path forward.', res: ['career', 'veterans'] }],
+      then: [{ s: 'nate', m: 'neutral', t: 'Huh. Written out like that, I’d hire me.' },
+        { s: 'nate', m: 'hopeful', t: 'Alright. I’ll rewrite it tonight and have someone check it.' }],
+      step: 'Nate is rewriting his résumé in plain words and getting it checked.' },
+    { id: 'talk', fit: 'best', needs: ['people'], t: 'Ask a few engineers for a 15-minute chat about their work.',
+      r: [{ s: 'nate', m: 'doubtful', t: 'Message strangers? That’s worse than the résumé.' }],
+      g: [{ s: 'guide', t: 'Most people like talking about their work for fifteen minutes. And lots of jobs come through people you barely know.', src: ['granovetter1973'] },
+        { s: 'guide', t: 'He doesn’t have to start cold. PBSC has Student Veterans Clubs and mentor programs that connect student veterans with veteran leaders in business.', res: 'veterans-life' }],
+      then: [{ s: 'nate', m: 'neutral', t: 'A veteran mentor who works in business. I could ask who they know.' },
+        { s: 'nate', m: 'hopeful', t: 'One message. That’s not scary. I’ve done scarier things before breakfast.' }],
+      step: 'Nate is asking veteran mentors to introduce him to engineers.' },
+    { id: 'wait', fit: 'miss', t: 'Wait until you have your engineering degree, then apply.',
+      r: [{ s: 'nate', m: 'neutral', t: 'That’s what I figured. Come back in a few years.' }],
+      g: [{ s: 'guide', t: 'Nate isn’t starting from zero. He’s underselling five years of hands-on electronics work.' },
+        { s: 'guide', t: 'Internships are how students get experience before the degree. What would help him show what he already has?' }] },
+    { id: 'spray', fit: 'partial', t: 'Apply to every internship you see. Something will stick.',
+      r: [{ s: 'nate', m: 'neutral', t: 'Spray and pray. Okay.' }],
+      g: [{ s: 'guide', t: 'Applying widely is fine. But with a résumé full of jargon, more applications mostly means more rejections for the same fixable reason.' },
+        { s: 'guide', t: 'What would make each application stronger?' }] }
+  ] },
+  res: ['career', 'veterans', 'veterans-life']
+});

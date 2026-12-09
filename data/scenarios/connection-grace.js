@@ -1,0 +1,51 @@
+PC.scenario({
+  id: 'connection-grace', claw: 'connection', who: 'grace', level: 'standard', scene: 'courtyard',
+  title: 'Back After Thirty Years', topic: 'feeling out of place',
+  hook: 'has good grades but hasn’t talked to anyone in her classes',
+  intro: [
+    { s: 'narrator', t: 'Grace is sitting alone at the edge of the courtyard while students stream past in groups.' },
+    { s: 'grace', m: 'neutral', t: 'My grades are fine. B’s. I’m not worried about the work.' },
+    { s: 'grace', m: 'worried', t: 'But I haven’t had a real conversation with anyone here in six weeks. I feel like a substitute teacher who wandered into the wrong room.' },
+    { s: 'grace', m: 'worried', t: 'Some days I wonder if this is really for people like me.' }
+  ],
+  meet: { s: 'grace', m: 'neutral', t: '{ref} said you were easy to talk to. I’ll admit, I could use that.' },
+  ask: { prompt: 'What do you want to ask Grace?', min: 2, qs: [
+    { id: 'prof', q: 'Have you talked with any of your professors?',
+      a: [{ s: 'grace', m: 'doubtful', t: 'Outside of class? No. I didn’t want to bother them. They have so many students.' }],
+      note: 'Hasn’t talked to her professors. Doesn’t want to bother them.' },
+    { id: 'how', q: 'How do you take your classes?',
+      a: [{ s: 'grace', m: 'neutral', t: 'Two online, one in person. I show up, sit in front, take notes and leave. Very efficient. Very lonely.' }],
+      note: 'Mostly online. Leaves right after her one campus class.' },
+    { id: 'loved', q: 'What did you love about your bank job?',
+      a: [{ s: 'grace', m: 'hopeful', t: 'Training the new tellers. Watching someone finally get it. That look on their face.' }],
+      note: 'Loved training new employees.' },
+    { id: 'goal', q: 'What are you working toward?',
+      a: [{ s: 'grace', m: 'hopeful', t: 'Teaching middle school math. Which, yes, means I’ll spend my days with people even younger than these kids.' }],
+      note: 'Wants to teach middle school math.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Grace?', opts: [
+    { id: 'office', fit: 'best', t: 'Go to one professor’s office hours with one real question.',
+      r: [{ s: 'grace', m: 'doubtful', t: 'What would I even ask? I understand the material.' }],
+      g: [{ s: 'guide', t: 'She could ask how the professor explains hard ideas, or how they got into teaching. Those are real questions for someone who wants to teach.' },
+        { s: 'guide', t: 'Office hours are part of a professor’s job. Students who connect with their professors tend to feel more confident and motivated.', src: ['komarraju2010'] }],
+      then: [{ s: 'grace', m: 'neutral', t: 'I could ask my math professor how she explains fractions to people who hate fractions.' },
+        { s: 'grace', m: 'hopeful', t: 'That’s not bothering her. That’s professional development.' }],
+      step: 'Grace is going to her math professor’s office hours.' },
+    { id: 'club', fit: 'best', needs: ['loved', 'goal', 'how'], t: 'Find a club or study group where you can help others. You’re great at that.',
+      r: [{ s: 'grace', m: 'doubtful', t: 'Me, in a club? With a group chat?' }],
+      g: [{ s: 'guide', t: 'PBSC lists more than a hundred clubs, and online students can join too. She could look for one close to teaching or math.', res: 'student-life' },
+        { s: 'guide', t: 'Lots of students doubt they belong at first. For most, that feeling fades as they make a few connections.', src: ['walton2011'] }],
+      then: [{ s: 'grace', m: 'neutral', t: 'There’s a study group in my math class that meets right after. I’ve been walking past it.' },
+        { s: 'grace', m: 'hopeful', t: 'Next time I’ll sit down. And if they need someone to explain fractions, well.' }],
+      step: 'Grace is joining the study group in her math class.' },
+    { id: 'online', fit: 'miss', t: 'If campus feels awkward, switch everything to online.',
+      r: [{ s: 'grace', m: 'neutral', t: 'That would be easier.' }],
+      g: [{ s: 'guide', t: 'Easier, yes. But Grace’s problem is that she feels alone. Fewer chances to meet people won’t fix that.' },
+        { s: 'guide', t: 'Online classes work great for lots of students. Here, what does Grace actually need?' }] },
+    { id: 'grades', fit: 'partial', t: 'Your grades are good. That’s what matters.',
+      r: [{ s: 'grace', m: 'neutral', t: 'That’s what I keep telling myself.' }],
+      g: [{ s: 'guide', t: 'Grades matter. But Grace just told you she wonders if she belongs here. That’s worth taking seriously.', src: ['walton2011'] },
+        { s: 'guide', t: 'Could you help her make one connection?' }] }
+  ] },
+  res: ['student-life']
+});

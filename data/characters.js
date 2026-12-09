@@ -1,0 +1,68 @@
+/* The eight recurring friends: four women, four men. Everyone has strengths, goals and agency;
+   no background predicts who struggles with what. The player is never given an identity.
+   emoji is the placeholder until portraits arrive. handoff is how each friend introduces the next one:
+   {next} = next friend's name, {hook} = what they're dealing with, {nobj} = him/her. */
+PC.character({ id: 'tuan', name: 'Tuan Nguyen', short: 'Tuan', age: 22, pron: { sub: 'he', obj: 'him', pos: 'his' }, emoji: '👨🏻‍💻',
+  goal: 'An associate degree in computer programming, then a job building apps.',
+  background: 'Vietnamese American. Back in school after four years of working.',
+  work: 'About 25 hours a week at a bike-repair shop.', family: 'Lives with two roommates.',
+  strengths: ['patient troubleshooter', 'taught himself to code'], interests: ['fixing bikes', 'modding games'],
+  preparation: 'Strong at logic. His algebra is rusty.', campus: 'Comes for class, then heads straight to work.',
+  learning: 'Likes to figure things out by trying them.',
+  handoff: 'Hey, I owe you one. My friend {next} {hook}. Can I send {nobj} your way?' });
+PC.character({ id: 'danielle', name: 'Danielle Joseph', short: 'Danielle', age: 20, pron: { sub: 'she', obj: 'her', pos: 'her' }, emoji: '👩🏾‍⚕️',
+  goal: 'Become a registered nurse.',
+  background: 'Haitian American. Speaks Haitian Creole and English.',
+  work: 'Part-time pharmacy technician trainee, three days a week.', family: 'Helps look after her younger cousins.',
+  strengths: ['quick memory', 'explains things well'], interests: ['anatomy', 'cooking her grandmother’s recipes'],
+  preparation: 'Strong student who studies hard, sometimes in the wrong way.', campus: 'Lab partners, a few friends from class.',
+  learning: 'Remembers what she teaches to other people.',
+  handoff: 'Okay, you’re officially my favorite person. Do you know {next}? {next} {hook}. I’m sending {nobj} to you.' });
+PC.character({ id: 'marcus', name: 'Marcus Bell', short: 'Marcus', age: 36, pron: { sub: 'he', obj: 'him', pos: 'his' }, emoji: '👨🏾‍🔧',
+  goal: 'A business degree, then his own HVAC company.',
+  background: 'Black American. Twelve years as an HVAC technician.',
+  work: 'Full time, with long hours in the hot months.', family: 'Dad of two, ages 9 and 12.',
+  strengths: ['diagnoses problems', 'great with customers', 'reliable'], interests: ['grilling', 'coaching his son’s flag football team'],
+  preparation: 'Solid. Time is his constraint, not ability.', campus: 'Fully online this term.',
+  learning: 'Likes checklists and clear steps.',
+  handoff: 'Do me a favor. {next} {hook}. I’ll tell {nobj} to come find you.' });
+PC.character({ id: 'sofia', name: 'Sofia Restrepo', short: 'Sofia', age: 18, pron: { sub: 'she', obj: 'her', pos: 'her' }, emoji: '👩🏽‍🎓',
+  goal: 'Undecided between psychology and marketing.',
+  background: 'Colombian American. First semester right out of high school.',
+  work: 'Weekends at a frozen yogurt shop.', family: 'Lives with her parents, who ask about her plan a lot.',
+  strengths: ['reads people well', 'organizes everyone'], interests: ['coaching a youth soccer team', 'planning events'],
+  preparation: 'Good grades in high school.', campus: 'Knows everybody.',
+  learning: 'Learns best by talking ideas through.',
+  handoff: 'Wait, you have to meet {next}. {next} {hook}. I already texted {nobj} about you.' });
+PC.character({ id: 'grace', name: 'Grace Whitaker', short: 'Grace', age: 53, pron: { sub: 'she', obj: 'her', pos: 'her' }, emoji: '👩🏼‍🦳',
+  goal: 'Teach middle school math.',
+  background: 'White. Back in college for the first time in thirty years.',
+  work: 'Laid off after 26 years at a bank when her branch closed.', family: 'Her daughter is in college out of state.',
+  strengths: ['organized', 'calm', 'great at explaining money'], interests: ['gardening', 'crossword puzzles'],
+  preparation: 'Steady B student. Rusty with new technology.', campus: 'Mostly online, one class on campus.',
+  learning: 'Takes careful notes and likes a plan.',
+  handoff: 'Before you go. There’s someone in my class, {next}, who {hook}. Would you talk to {nobj}?' });
+PC.character({ id: 'anjali', name: 'Anjali Mehta', short: 'Anjali', age: 27, pron: { sub: 'she', obj: 'her', pos: 'her' }, emoji: '👩🏽‍🦽',
+  goal: 'Accounting, on the way to becoming a CPA.',
+  background: 'Indian American. Uses a manual wheelchair.',
+  work: 'Remote bookkeeper for a property-management company.', family: 'Lives on her own.',
+  strengths: ['precise', 'spreadsheets', 'competitive'], interests: ['strategy games', 'baking'],
+  preparation: 'Strong in numbers, new to networking.', campus: 'Takes a mix of online and campus classes.',
+  learning: 'Wants the system first, then the details.',
+  handoff: 'Okay, you’re useful. Here’s a lead: {next} {hook}. I’m giving {nobj} your name.' });
+PC.character({ id: 'rafa', name: 'Rafael “Rafa” Mendoza', short: 'Rafa', age: 20, pron: { sub: 'he', obj: 'him', pos: 'his' }, emoji: '👨🏽‍🚒',
+  goal: 'Become a firefighter and EMT.',
+  background: 'Mexican American. First in his family to go to college.',
+  work: 'Counter job at an auto-parts store.', family: 'Drives his two younger sisters to school.',
+  strengths: ['calm in a crisis', 'loyal', 'works hard'], interests: ['guitar', 'cars'],
+  preparation: 'Good at hands-on work. Writing is newer for him.', campus: 'Comes to campus for class.',
+  learning: 'Learns by doing, then asking.',
+  handoff: 'Hey. Thanks. For real. My friend {next} {hook}. Could you talk to {nobj}?' });
+PC.character({ id: 'nate', name: 'Nate Kowalski', short: 'Nate', age: 26, pron: { sub: 'he', obj: 'him', pos: 'his' }, emoji: '👨🏼‍🔬',
+  goal: 'Electrical engineering. Finishing his associate degree to transfer to a university.',
+  background: 'White, Polish American. Navy veteran.',
+  work: 'Uses his GI Bill and works part time.', family: 'Lives near his parents.',
+  strengths: ['electronics', 'reads schematics', 'led a team'], interests: ['fishing', 'fixing old radios'],
+  preparation: 'Disciplined. Undersells himself.', campus: 'Studies at the library between classes.',
+  learning: 'Likes to see how the parts fit together.',
+  handoff: 'Appreciate it. One more thing. {next} {hook}. Mind if I point {nobj} your way?' });

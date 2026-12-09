@@ -1,0 +1,90 @@
+/* Research library. Citations in AMA style. Each entry says what was found, its limits, and how the game uses it.
+   DOIs were checked against Crossref on 2026-12-09. kind 'hypothesis' marks an untested design bet. */
+PC.source({ id: 'dunlosky2013', title: 'Which study techniques work best',
+  ama: 'Dunlosky J, Rawson KA, Marsh EJ, Nathan MJ, Willingham DT. Improving students’ learning with effective learning techniques: promising directions from cognitive and educational psychology. Psychol Sci Public Interest. 2013;14(1):4-58. doi:10.1177/1529100612453266',
+  url: 'https://doi.org/10.1177/1529100612453266', link: 'doi.org/10.1177/1529100612453266',
+  finding: 'A review of ten common study techniques rated practice testing and spaced-out practice as the most useful. Rereading and highlighting were rated low.',
+  limits: 'Much of the evidence comes from short lab tasks and certain subjects. The authors point out gaps for some techniques in real courses.',
+  use: 'Tuan and Danielle trade rereading and cramming for testing themselves and spacing out review.' });
+PC.source({ id: 'roediger2006', title: 'Testing yourself helps you remember',
+  ama: 'Roediger HL III, Karpicke JD. Test-enhanced learning: taking memory tests improves long-term retention. Psychol Sci. 2006;17(3):249-255. doi:10.1111/j.1467-9280.2006.01693.x',
+  url: 'https://doi.org/10.1111/j.1467-9280.2006.01693.x', link: 'doi.org/10.1111/j.1467-9280.2006.01693.x',
+  finding: 'Students who took practice tests remembered more a week later than students who spent the same time restudying, even though restudying felt better right away.',
+  limits: 'College students reading short passages in a lab, not a full course.',
+  use: 'Why the guide pushes Tuan to work problems with his notes closed.' });
+PC.source({ id: 'karpicke2009', title: 'Most students reread',
+  ama: 'Karpicke JD, Butler AC, Roediger HL III. Metacognitive strategies in student learning: do students practise retrieval when they study on their own? Memory. 2009;17(4):471-479. doi:10.1080/09658210802647009',
+  url: 'https://doi.org/10.1080/09658210802647009', link: 'doi.org/10.1080/09658210802647009',
+  finding: 'In a survey of college students, rereading was the most common way to study. Few students said they tested themselves to learn.',
+  limits: 'A self-report survey at one university.',
+  use: 'Tuan’s habit is the common one, so the game treats it as normal and fixable, not as a personal failing.' });
+PC.source({ id: 'cepeda2006', title: 'Spread practice out',
+  ama: 'Cepeda NJ, Pashler H, Vul E, Wixted JT, Rohrer D. Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychol Bull. 2006;132(3):354-380. doi:10.1037/0033-2909.132.3.354',
+  url: 'https://doi.org/10.1037/0033-2909.132.3.354', link: 'doi.org/10.1037/0033-2909.132.3.354',
+  finding: 'Across hundreds of comparisons, spreading study over separate sessions led to better long-term memory than packing it into one session.',
+  limits: 'Mostly memory for words and facts. The best spacing depends on how long you need to remember something.',
+  use: 'Why cramming gets Danielle a B on Friday but leaves her stuck on a cumulative final.' });
+PC.source({ id: 'fiorella2013', title: 'Learning by teaching',
+  ama: 'Fiorella L, Mayer RE. The relative benefits of learning by teaching and teaching expectancy. Contemp Educ Psychol. 2013;38(4):281-288. doi:10.1016/j.cedpsych.2013.06.001',
+  url: 'https://doi.org/10.1016/j.cedpsych.2013.06.001', link: 'doi.org/10.1016/j.cedpsych.2013.06.001',
+  finding: 'Students who prepared a lesson and then actually taught it remembered more a week later than students who only studied the material.',
+  limits: 'One topic and short lessons, with college students in a lab.',
+  use: 'Danielle’s habit of quizzing her little cousins becomes a weekly quiz group.' });
+PC.source({ id: 'walton2011', title: 'Belonging doubts are common, and they fade',
+  ama: 'Walton GM, Cohen GL. A brief social-belonging intervention improves academic and health outcomes of minority students. Science. 2011;331(6023):1447-1451. doi:10.1126/science.1198364',
+  url: 'https://doi.org/10.1126/science.1198364', link: 'doi.org/10.1126/science.1198364',
+  finding: 'A one-hour activity telling first-year students that worries about belonging are common and fade with time raised Black students’ grades over the next three years.',
+  limits: 'One selective university. Later, larger studies found smaller effects that depend on the school and setting.',
+  use: 'The guide treats Grace’s doubt as common and temporary, then helps her make one connection.' });
+PC.source({ id: 'ryan2001', title: 'Why students avoid asking for help',
+  ama: 'Ryan AM, Pintrich PR, Midgley C. Avoiding seeking help in the classroom: who and why? Educ Psychol Rev. 2001;13(2):93-114. doi:10.1023/A:1009013420053',
+  url: 'https://doi.org/10.1023/A:1009013420053', link: 'doi.org/10.1023/A:1009013420053',
+  finding: 'Students often skip help they need because asking feels like a sign they aren’t capable. Classrooms that focus on learning, rather than on looking smart, make that less likely.',
+  limits: 'A review, mostly of K-12 classrooms. It describes patterns rather than testing a fix.',
+  use: 'Rafa and Tuan both think tutoring is for people who are far behind. The game reframes asking for help as a skill.' });
+PC.source({ id: 'drake2011', title: 'Advising and staying in college',
+  ama: 'Drake JK. The role of academic advising in student retention and persistence. About Campus. 2011;16(3):8-12. doi:10.1002/abc.20062',
+  url: 'https://doi.org/10.1002/abc.20062', link: 'doi.org/10.1002/abc.20062',
+  finding: 'Argues that strong advising relationships help students stay in college, because advisors connect students’ goals to concrete plans and campus resources.',
+  limits: 'An essay drawing on research and practice, not a new study.',
+  use: 'Sofia, Danielle and Marcus each take one specific question to an advisor.' });
+PC.source({ id: 'bailey2015', title: 'Clear paths through college',
+  ama: 'Bailey TR, Jaggars SS, Jenkins D. Redesigning America’s Community Colleges: A Clearer Path to Student Success. Harvard University Press; 2015.',
+  isbn: '9780674368286',
+  finding: 'Researchers at the Community College Research Center describe how many students choose courses without a clear plan, which can waste credits and slow completion. They argue for clear program paths with early advising.',
+  limits: 'A synthesis and an argument. Results of the reforms it recommends are still being studied.',
+  use: 'Sofia stops choosing classes by what her friends are taking.' });
+PC.source({ id: 'attewell2012', title: 'Momentum matters',
+  ama: 'Attewell P, Heil S, Reisel L. What is academic momentum? And does it matter? Educ Eval Policy Anal. 2012;34(1):27-44. doi:10.3102/0162373711421958',
+  url: 'https://doi.org/10.3102/0162373711421958', link: 'doi.org/10.3102/0162373711421958',
+  finding: 'In national data, students who kept early momentum, such as taking more credits in their first year and attending summer sessions, were more likely to finish a degree.',
+  limits: 'Correlational. Students who keep momentum may differ in other ways.',
+  use: 'Why the guide slows Marcus and Grace down before they step away from school.' });
+PC.source({ id: 'komarraju2010', title: 'Talking with professors',
+  ama: 'Komarraju M, Musulkin S, Bhattacharya G. Role of student–faculty interactions in developing college students’ academic self-concept, motivation, and achievement. J Coll Stud Dev. 2010;51(3):332-342. doi:10.1353/csd.0.0137',
+  url: 'https://doi.org/10.1353/csd.0.0137', link: 'doi.org/10.1353/csd.0.0137',
+  finding: 'Students who reported better interactions with faculty, such as finding them approachable and getting guidance, had higher confidence, motivation and grades.',
+  limits: 'A survey at one university. It shows a link, not cause and effect.',
+  use: 'Marcus emails his professor. Grace and Rafa go to office hours.' });
+PC.source({ id: 'bettinger2012', title: 'Help with the FAFSA works',
+  ama: 'Bettinger EP, Long BT, Oreopoulos P, Sanbonmatsu L. The role of application assistance and information in college decisions: results from the H&R Block FAFSA experiment. Q J Econ. 2012;127(3):1205-1242. doi:10.1093/qje/qjs017',
+  url: 'https://doi.org/10.1093/qje/qjs017', link: 'doi.org/10.1093/qje/qjs017',
+  finding: 'Families who got hands-on help filling out the FAFSA were more likely to file it and to enroll in college. Information alone, without help, did little.',
+  limits: 'Low- and moderate-income families at tax offices in two states.',
+  use: 'Grace is pointed to real help with the form, not just told to file it.' });
+PC.source({ id: 'granovetter1973', title: 'Weak ties',
+  ama: 'Granovetter MS. The strength of weak ties. Am J Sociol. 1973;78(6):1360-1380. doi:10.1086/225469',
+  url: 'https://doi.org/10.1086/225469', link: 'doi.org/10.1086/225469',
+  finding: 'Many people found jobs through acquaintances rather than close friends, because acquaintances connect you to information you wouldn’t otherwise hear.',
+  limits: 'A classic theory paper built on a small sample of job changers decades ago. Job searching has changed a lot since.',
+  use: 'Anjali and Nate network. The whole game also runs on friends introducing friends.' });
+PC.source({ id: 'nace', title: 'Career readiness skills',
+  ama: 'National Association of Colleges and Employers. What is career readiness? NACE website. Accessed December 9, 2026. https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/',
+  url: 'https://www.naceweb.org/career-readiness/competencies/career-readiness-defined/', link: 'naceweb.org',
+  finding: 'The professional association of college career offices and employers lists eight career readiness skills, including communication, critical thinking, leadership, professionalism and teamwork.',
+  limits: 'A professional framework, not a study. One of the eight is marked as under review.',
+  use: 'Anjali and Nate describe their experience in these terms.' });
+PC.source({ id: 'h-peer', kind: 'hypothesis', title: 'Practicing peer support leads to real helping',
+  finding: 'Practicing how to help a friend in a game may make players more likely to notice when real friends need help, and to point them to the right office.',
+  limits: 'Untested. It needs evaluation, for example by measuring students’ confidence making referrals before and after play, or whether students later use or recommend the services named in the game.',
+  use: 'This is the main bet behind the whole game, so it is listed as a hypothesis, not a finding.' });

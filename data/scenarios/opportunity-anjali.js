@@ -1,0 +1,51 @@
+PC.scenario({
+  id: 'opportunity-anjali', claw: 'opportunity', who: 'anjali', level: 'standard', scene: 'careers',
+  title: 'Thirty Seconds', topic: 'landing an internship',
+  hook: 'wants an accounting internship but has never networked',
+  intro: [
+    { s: 'narrator', t: 'Anjali rolls up beside you in the hallway and holds up a flyer for a career fair.' },
+    { s: 'anjali', m: 'neutral', t: 'Career fair next month. Accounting firms. I want an internship, and I’ll need one if I’m serious about becoming a CPA.' },
+    { s: 'anjali', m: 'worried', t: 'Problem: my whole résumé says “bookkeeper.” And I have no idea what to say to a stranger at a table. Spreadsheets I’m great with. People are not spreadsheets.' }
+  ],
+  meet: { s: 'anjali', m: 'doubtful', t: '{ref} says you give good advice. Prove it.' },
+  ask: { prompt: 'What do you want to ask Anjali?', min: 2, qs: [
+    { id: 'job', q: 'What do you actually do as a bookkeeper?',
+      a: [{ s: 'anjali', m: 'neutral', t: 'I keep the books for a company that manages forty apartment buildings. Rent, vendor bills, monthly reports. Last spring I caught a vendor double-billing us.' }],
+      note: 'Keeps the books for 40 buildings. Caught a vendor double-billing.' },
+    { id: 'resume', q: 'What does your résumé say about that job?',
+      a: [{ s: 'anjali', m: 'doubtful', t: '“Bookkeeper. Responsible for bookkeeping.” I know. It’s bad.' }],
+      note: 'Her résumé just says “responsible for bookkeeping.”' },
+    { id: 'talk', q: 'What’s hard about talking to employers?',
+      a: [{ s: 'anjali', m: 'worried', t: 'I don’t know how to start. Do I just roll up and say “hire me”? I’ll freeze.' }],
+      note: 'Freezes when she doesn’t know how to start a conversation.' },
+    { id: 'time', q: 'Anything that could get in the way of an internship?',
+      a: [{ s: 'anjali', m: 'neutral', t: 'Tax season. January to April is my busiest time at work, which is also when accounting firms want interns.' }],
+      note: 'Her busy season at work overlaps with tax season.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Anjali?', opts: [
+    { id: 'resume', fit: 'best', needs: ['job', 'resume'], t: 'Rewrite your résumé around results, like catching that double-billing. Get it reviewed.',
+      r: [{ s: 'anjali', m: 'doubtful', t: 'That counts? I just noticed a mistake.' }],
+      g: [{ s: 'guide', t: 'Catching a vendor overbilling is exactly what accounting firms hire people to do. Employers look for proof of skills like critical thinking and professionalism.', src: ['nace'] },
+        { s: 'guide', t: 'PBSC’s Center for Career and Transfer Success helps with internships, résumés, networking and interview prep.', res: 'career' }],
+      then: [{ s: 'anjali', m: 'neutral', t: '“Reconcile accounts for forty properties. Caught a vendor overbilling.” Okay. That sounds like someone you’d hire.' },
+        { s: 'anjali', m: 'hopeful', t: 'Getting it reviewed this week. Then I’m printing ten copies like it’s 1999.' }],
+      step: 'Anjali rewrote her résumé around results and is getting it reviewed.' },
+    { id: 'pitch', fit: 'best', t: 'Practice a 30-second intro: who you are, what you do, what you want. Then ask a question.',
+      r: [{ s: 'anjali', m: 'doubtful', t: 'Like a speech? That feels fake.' }],
+      g: [{ s: 'guide', t: 'Think of it as a starting line, not a script. Once she asks them a question, it’s just a conversation. Lots of jobs come through people you only sort of know.', src: ['granovetter1973'] },
+        { s: 'guide', t: 'PBSC’s career advisors help with networking and interview prep. Practicing out loud with someone first makes it a lot less scary.', res: 'career' }],
+      then: [{ s: 'anjali', m: 'neutral', t: '“Hi, I’m Anjali. I keep the books for a forty-building property company, and I’m looking for a tax-season internship. What do your interns actually do?”' },
+        { s: 'anjali', m: 'hopeful', t: 'Okay. That’s not fake. That’s just true, but faster.' }],
+      step: 'Anjali is practicing a 30-second intro for the career fair.' },
+    { id: 'skip', fit: 'miss', t: 'Skip the fair and just apply online to everything.',
+      r: [{ s: 'anjali', m: 'neutral', t: 'Honestly, that does sound better.' }],
+      g: [{ s: 'guide', t: 'Applying online is worth doing too. But her résumé undersells her, so sending more of it won’t help much yet.' },
+        { s: 'guide', t: 'And a fair is a chance to be remembered as a person, not a file. What would make her ready for it?' }] },
+    { id: 'quit', fit: 'miss', t: 'Quit your job so you’re free for an internship.',
+      r: [{ s: 'anjali', m: 'worried', t: 'Quit? I pay rent with that job.' }],
+      g: [{ s: 'guide', t: 'Her job is her strongest experience, and it pays her bills. Let’s not have her give it up before she even has an offer.' },
+        { s: 'guide', t: 'Her schedule question is real, though. She can ask employers and a career advisor about it. What would get her ready for the fair?' }] }
+  ] },
+  after: [{ s: 'guide', t: 'And her tax-season conflict? That’s a great question to ask employers at the fair. She won’t know their options until she asks.' }],
+  res: ['career']
+});

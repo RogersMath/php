@@ -1,0 +1,50 @@
+PC.scenario({
+  id: 'persistence-marcus', claw: 'persistence', who: 'marcus', level: 'standard', scene: 'busstop',
+  title: 'Busy Season', topic: 'falling behind in an online class',
+  hook: 'is about to quietly stop logging in to his online class',
+  intro: [
+    { s: 'narrator', t: 'It’s almost dark. Marcus is on the bench at the campus bus stop with his laptop on his knees, his work van parked behind him.' },
+    { s: 'marcus', m: 'worried', t: 'Busy season hit early. Every air conditioner in the county quit at once. I’m pulling sixty hours a week.' },
+    { s: 'marcus', m: 'worried', t: 'I’m three assignments behind in my online business class. Honestly? I was going to stop logging in and try again next year.' }
+  ],
+  meet: { s: 'marcus', m: 'neutral', t: '{ref} said you might stop by. Grab a seat. Plenty of bench.' },
+  ask: { prompt: 'What do you want to ask Marcus?', min: 2, qs: [
+    { id: 'far', q: 'How far behind are you, really?',
+      a: [{ s: 'marcus', m: 'neutral', t: 'Three assignments and a quiz. The class is about halfway through. Everything else is fine.' }],
+      note: 'Three assignments and a quiz behind, about halfway through the term.' },
+    { id: 'prof', q: 'Does your professor know what’s going on?',
+      a: [{ s: 'marcus', m: 'doubtful', t: 'No. What am I going to say, “sorry, air conditioners”? Feels like making excuses.' }],
+      note: 'Hasn’t told his professor anything.' },
+    { id: 'why', q: 'Why did you start this degree?',
+      a: [{ s: 'marcus', m: 'hopeful', t: 'I want my own company. My own vans, my own crew. I’m done making somebody else rich at sixty hours a week.' }],
+      note: 'Wants to start his own HVAC company.' },
+    { id: 'money', q: 'How are you paying for the class?',
+      a: [{ s: 'marcus', m: 'neutral', t: 'Financial aid, mostly. A little out of pocket.' }],
+      note: 'Pays mostly with financial aid.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Marcus?', opts: [
+    { id: 'email', fit: 'best', t: 'Email your professor tonight. Say what happened and propose a plan to catch up.',
+      r: [{ s: 'marcus', m: 'doubtful', t: 'And if they say no?' }],
+      g: [{ s: 'guide', t: 'Then he knows where he stands, and he can still choose what to do. Saying nothing is the one option that’s sure to go badly.' },
+        { s: 'guide', t: 'Students who connect with their instructors tend to feel more confident and do better.', src: ['komarraju2010'] }],
+      then: [{ s: 'marcus', m: 'neutral', t: 'Short and honest. Here’s what happened, here’s my plan, can I turn in the missing work by a certain date.' },
+        { s: 'marcus', m: 'hopeful', t: 'I write estimates for customers all day. This is just an estimate for a professor.' }],
+      step: 'Marcus emailed his professor with a plan to catch up.' },
+    { id: 'advisor', fit: 'best', t: 'Before you just stop, talk to an advisor about all your options.',
+      r: [{ s: 'marcus', m: 'doubtful', t: 'What options? I either do it or I don’t.' }],
+      g: [{ s: 'guide', t: 'Not quite. There can be choices in between, like withdrawing before a deadline. But each one can affect grades and financial aid, so let’s not guess.', res: 'advising' },
+        { s: 'guide', t: 'Let’s find out who at PBSC can give a reliable answer. The academic calendar lists withdrawal dates, and Financial Aid explains how class changes can affect aid.', res: ['calendar', 'financial-aid'] }],
+      then: [{ s: 'marcus', m: 'neutral', t: 'So disappearing could cost me money, and there might be a cleaner way out if I really need one.' },
+        { s: 'marcus', m: 'hopeful', t: 'Alright. Advisor first, then I decide. Like diagnosing the problem before you replace the whole unit.' }],
+      step: 'Marcus is talking to an advisor before he decides anything.' },
+    { id: 'ghost', fit: 'miss', t: 'Just stop going. You can retake it next year.',
+      r: [{ s: 'marcus', m: 'neutral', t: 'Yeah. That was my plan.' }],
+      g: [{ s: 'guide', t: 'Let’s stop him before he does that. Disappearing doesn’t make a class go away. It can still end up on his record and affect his financial aid.' },
+        { s: 'guide', t: 'And a break often turns into a longer one. Students who keep their momentum are more likely to finish. What could he do instead?', src: ['attewell2012'] }] },
+    { id: 'grind', fit: 'partial', t: 'Stay up late and grind out all three assignments this week.',
+      r: [{ s: 'marcus', m: 'worried', t: 'After a twelve-hour day? I’ll try, I guess.' }],
+      g: [{ s: 'guide', t: 'Catching up is the right goal. But a plan that depends on Marcus never sleeping during his busiest season is a plan that breaks.' },
+        { s: 'guide', t: 'Who could help him make a catch-up plan that fits his real week?' }] }
+  ] },
+  res: ['advising', 'calendar', 'financial-aid']
+});

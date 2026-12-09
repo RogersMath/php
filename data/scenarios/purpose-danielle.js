@@ -1,0 +1,51 @@
+PC.scenario({
+  id: 'purpose-danielle', claw: 'purpose', who: 'danielle', level: 'standard', scene: 'careers',
+  title: 'The Application', topic: 'a nursing program application',
+  hook: 'just found out the nursing program has its own application',
+  intro: [
+    { s: 'narrator', t: 'Danielle is in the hallway, frowning hard at something on her phone.' },
+    { s: 'danielle', m: 'worried', t: 'So my lab partner just told me nursing has its own application? Separate from getting into the college?' },
+    { s: 'danielle', m: 'worried', t: 'I’ve been taking prerequisites for a year. I thought I just keep going and I’m in.' }
+  ],
+  meet: { s: 'danielle', m: 'neutral', t: '{ref} said I should talk to you. Do you have a minute? I’m kind of freaking out.' },
+  ask: { prompt: 'What do you want to ask Danielle?', min: 2, qs: [
+    { id: 'heard', q: 'What exactly did your lab partner say?',
+      a: [{ s: 'danielle', m: 'doubtful', t: 'Something about a minimum GPA, an entrance test and a deadline. She wasn’t sure of the details. Neither am I.' }],
+      note: 'Heard there’s a GPA minimum, a test and a deadline. Unsure of details.' },
+    { id: 'source', q: 'Have you looked at the program’s official page?',
+      a: [{ s: 'danielle', m: 'neutral', t: 'No. I’ve been going off what people say. Everyone in my lab has a different version.' }],
+      note: 'Hasn’t checked the official program page.' },
+    { id: 'why', q: 'Why nursing?',
+      a: [{ s: 'danielle', m: 'hopeful', t: 'When my grandmother was in the hospital, the nurses were the ones who actually explained things to us. I want to be that person.' }],
+      note: 'Wants to be the nurse who explains things to families.' },
+    { id: 'backup', q: 'What would you do if it doesn’t work out the first time?',
+      a: [{ s: 'danielle', m: 'worried', t: 'Don’t say that. I haven’t thought about it. There is no plan B.' }],
+      note: 'No backup plan yet.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Danielle?', opts: [
+    { id: 'official', fit: 'best', t: 'Let’s read the official program page together and list what it asks for.',
+      r: [{ s: 'danielle', m: 'neutral', t: 'Okay. The real thing instead of lab rumors.' }],
+      g: [{ s: 'guide', t: 'Good instinct. Requirements and deadlines can change, so let’s not guess. Let’s find out who at PBSC can give a reliable answer.', res: 'nursing-rn' },
+        { s: 'guide', t: 'The program page lists the requirements and the steps to apply. The application page has the dates.', res: 'limited-access' }],
+      then: [{ s: 'danielle', m: 'doubtful', t: 'It says step one is an information session. I didn’t even know that existed.' },
+        { s: 'danielle', m: 'hopeful', t: 'I’m signing up. And I’m writing down every requirement so I can stop guessing.' }],
+      step: 'Danielle is going to the nursing information session with her list of questions.' },
+    { id: 'advisor', fit: 'best', t: 'Meet with an advisor to check your prerequisites and your timeline.',
+      r: [{ s: 'danielle', m: 'doubtful', t: 'Do advisors even know nursing stuff?' }],
+      g: [{ s: 'guide', t: 'At PBSC, advisors are assigned by career pathway, so health programs have their own advisors. They can check her classes against the requirements.', res: 'advising', src: ['drake2011'] },
+        { s: 'guide', t: 'She should bring her questions written down. “Am I on track for the next application?” is a great one.' }],
+      then: [{ s: 'danielle', m: 'neutral', t: 'And I’ll ask about backup options. Just in case.' },
+        { s: 'danielle', m: 'hopeful', t: 'Fine. A plan B. A good one, not a sad one.' }],
+      step: 'Danielle is meeting a health sciences advisor to check her timeline.' },
+    { id: 'ask', fit: 'miss', t: 'Ask around more. Someone in your lab probably knows.',
+      r: [{ s: 'danielle', m: 'doubtful', t: 'Everyone in my lab knows something different. That’s the whole problem.' }],
+      g: [{ s: 'guide', t: 'Classmates help in lots of ways. But a rumor about a deadline that’s a little bit wrong can cost a whole application cycle.' },
+        { s: 'guide', t: 'For rules that change, go to the source. Where would the real requirements be?' }] },
+    { id: 'fine', fit: 'partial', t: 'You work so hard. I’m sure you’ll get in. Don’t stress.',
+      r: [{ s: 'danielle', m: 'neutral', t: 'Thanks. That’s sweet. I’m still stressed.' }],
+      g: [{ s: 'guide', t: 'Encouragement matters, and she needed to hear it. But “you’ll be fine” doesn’t tell her what to do next.' },
+        { s: 'guide', t: 'Can you help her find the real requirements?' }] }
+  ] },
+  after: [{ s: 'guide', t: 'One more thing. A strong plan has a backup. There’s more than one road into health care, and an advisor can walk her through them.' }],
+  res: ['nursing-rn', 'limited-access', 'advising']
+});

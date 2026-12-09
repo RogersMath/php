@@ -1,0 +1,50 @@
+PC.scenario({
+  id: 'learning-tuan', claw: 'learning', who: 'tuan', level: 'standard', scene: 'learning',
+  title: 'Reading It Twice', topic: 'a College Algebra test',
+  hook: 'keeps blanking on College Algebra tests, even though he studies',
+  intro: [
+    { s: 'narrator', t: 'You’re cutting through the study tables when Tuan waves you over. His laptop shows a College Algebra test score.' },
+    { s: 'tuan', m: 'worried', t: 'Sixty-one. I studied for this. I swear I did. Everything made sense when I went over it at home.' },
+    { s: 'tuan', m: 'worried', t: 'Then I sit down for the test and my brain just goes blank. I don’t get it. I fix bikes all day. I’m not dumb.' }
+  ],
+  meet: { s: 'tuan', m: 'neutral', t: 'Oh, hey. {ref} said you’re good at figuring stuff out. Got a minute?' },
+  ask: { prompt: 'What do you want to ask Tuan?', min: 2, qs: [
+    { id: 'how', q: 'How do you study before a test?',
+      a: [{ s: 'tuan', m: 'neutral', t: 'I rewatch the lectures and read my notes, like, twice. Sometimes three times. By the end it all looks familiar.' }],
+      note: 'Studies by rewatching lectures and rereading notes. It all feels familiar.' },
+    { id: 'cold', q: 'Do you ever work problems without your notes?',
+      a: [{ s: 'tuan', m: 'doubtful', t: 'Not really. I do homework with the notes open. If I get stuck, I look at the example. That’s what they’re for, right?' }],
+      note: 'Does homework with notes open. Never works problems cold.' },
+    { id: 'time', q: 'When do you have time to study?',
+      a: [{ s: 'tuan', m: 'neutral', t: 'I’m at the shop until six most days. So late at night, mostly. The night before a test I go hard.' }],
+      note: 'Works until six. Studies late, mostly the night before.' },
+    { id: 'help', q: 'Have you asked anyone for help?',
+      a: [{ s: 'tuan', m: 'doubtful', t: 'Like a tutor? I figured tutoring is for people who are way behind. I’m only kind of behind.' }],
+      note: 'Thinks tutoring is only for people who are far behind.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Tuan?', opts: [
+    { id: 'quiz', fit: 'best', needs: ['how', 'cold'], t: 'Close the notes and test yourself. Work problems cold, then check.',
+      r: [{ s: 'tuan', m: 'doubtful', t: 'Without the notes? I’ll get half of them wrong.' }],
+      g: [{ s: 'guide', t: 'That’s actually the point. Getting stuck in practice shows you what you don’t know yet, before the test does.' },
+        { s: 'guide', t: 'Rereading makes notes feel familiar. Pulling answers out of memory is what makes them stick.', src: ['roediger2006', 'dunlosky2013', 'karpicke2009'] }],
+      then: [{ s: 'tuan', m: 'neutral', t: 'So I cover the examples and do the practice problems at the end of each section. Then check.' },
+        { s: 'tuan', m: 'hopeful', t: 'Ten problems on my break. I like it. It’s like test-riding a bike after you fix it.' }],
+      step: 'Tuan works practice problems with his notes closed, then checks.' },
+    { id: 'slc', fit: 'best', t: 'Get a math tutor at the Student Learning Center.',
+      r: [{ s: 'tuan', m: 'doubtful', t: 'I work until six, though. When would I even go?' }],
+      g: [{ s: 'guide', t: 'Good question. Hours change from term to term, so let’s not guess. Let’s find out who at PBSC can give us a reliable answer.', res: 'slc' },
+        { s: 'guide', t: 'The page covers tutoring online and in person, and how to book. And lots of strong students use tutoring. It’s not only for people who are far behind.', src: ['ryan2001'] }],
+      then: [{ s: 'tuan', m: 'neutral', t: 'Online could work. I could do it on my lunch break.' },
+        { s: 'tuan', m: 'hopeful', t: 'And I’ll bring problems I actually got stuck on, so I’m not wasting anybody’s time.' }],
+      step: 'Tuan booked math tutoring and is bringing problems he got stuck on.' },
+    { id: 'more', fit: 'partial', t: 'Study more. Start a week ahead instead of the night before.',
+      r: [{ s: 'tuan', m: 'neutral', t: 'More rewatching? I guess I could start earlier.' }],
+      g: [{ s: 'guide', t: 'Starting earlier is a real improvement. Spreading study out helps memory.', src: ['cepeda2006'] },
+        { s: 'guide', t: 'But more of the same won’t fix the main problem. Think about it: what does the test ask Tuan to do that his studying never does?' }] },
+    { id: 'drop', fit: 'miss', t: 'Maybe algebra just isn’t your thing. Drop the class?',
+      r: [{ s: 'tuan', m: 'worried', t: 'I need it for my degree, though.' }],
+      g: [{ s: 'guide', t: 'Let’s pause before Tuan drops anything. Dropping can affect his plan, his money and his financial aid, and only an advisor can walk him through that.' },
+        { s: 'guide', t: 'Tuan isn’t bad at math. He’s using a way of studying that feels good but never tests him. That’s fixable. What could he try?' }] }
+  ] },
+  res: ['slc']
+});

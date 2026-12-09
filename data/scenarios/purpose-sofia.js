@@ -1,0 +1,50 @@
+PC.scenario({
+  id: 'purpose-sofia', claw: 'purpose', who: 'sofia', level: 'standard', scene: 'courtyard',
+  title: 'Just Taking Classes', topic: 'choosing a major',
+  hook: 'has no idea what classes to take next term',
+  intro: [
+    { s: 'narrator', t: 'Sofia catches you crossing the courtyard, scrolling through the class schedule on her phone.' },
+    { s: 'sofia', m: 'worried', t: 'Help. Registration is coming and I don’t know what to take. Last term I just took whatever my friends took.' },
+    { s: 'sofia', m: 'worried', t: 'My mom keeps asking, “¿Y cuál es el plan?” And I keep saying “psychology or marketing,” like that’s a plan.' }
+  ],
+  meet: { s: 'sofia', m: 'neutral', t: '{ref} said you’re good at this. Please help me too. I’m begging.' },
+  ask: { prompt: 'What do you want to ask Sofia?', min: 2, qs: [
+    { id: 'why', q: 'What pulls you toward psychology and marketing?',
+      a: [{ s: 'sofia', m: 'hopeful', t: 'Psychology, because I love figuring out why people do things. Marketing, because I’m good at getting people excited. I planned every party in high school.' }],
+      note: 'Loves understanding people. Great at getting people excited.' },
+    { id: 'jobs', q: 'What do you picture doing after college?',
+      a: [{ s: 'sofia', m: 'doubtful', t: 'Honestly? No idea what those jobs look like day to day. “Psychologist” and “marketing person” is all I’ve got.' }],
+      note: 'Doesn’t know what either job looks like day to day.' },
+    { id: 'count', q: 'Do you know if your classes count toward either one?',
+      a: [{ s: 'sofia', m: 'worried', t: 'Kind of? Some? I took bowling. Bowling counts for something, right?' }],
+      note: 'Not sure which of her classes count toward a degree.' },
+    { id: 'advisor', q: 'Have you talked to an advisor?',
+      a: [{ s: 'sofia', m: 'doubtful', t: 'For like five minutes at orientation. I didn’t know what to ask, so I just said I’m undecided.' }],
+      note: 'Met an advisor once, briefly, at orientation.' }
+  ] },
+  advise: { prompt: 'What do you suggest to Sofia?', opts: [
+    { id: 'research', fit: 'best', t: 'Research both careers first: what the work is, what it pays, what school it takes.',
+      r: [{ s: 'sofia', m: 'neutral', t: 'Where do I even look that isn’t TikTok?' }],
+      g: [{ s: 'guide', t: 'Great question. The U.S. Bureau of Labor Statistics keeps a free guide to hundreds of jobs: what people do, what they earn and the schooling they need.', res: 'bls' },
+        { s: 'guide', t: 'And PBSC’s career center offers career assessments and advisors who help you narrow it down.', res: 'career-assess' }],
+      then: [{ s: 'sofia', m: 'doubtful', t: 'Wait. A lot of psychologist jobs need years of grad school? Okay. Good to know before I pick.' },
+        { s: 'sofia', m: 'hopeful', t: 'And there’s a career assessment? I’m doing that tonight. Then I’ll actually know what to ask.' }],
+      step: 'Sofia is comparing both careers and taking a career assessment.' },
+    { id: 'advisor', fit: 'best', t: 'Book a real meeting with your advisor and bring both options.',
+      r: [{ s: 'sofia', m: 'doubtful', t: 'And say what? “Hi, I’m still undecided”?' }],
+      g: [{ s: 'guide', t: 'Better: “I’m choosing between psychology and marketing. Which classes count toward both?” A specific question gets a specific plan.', src: ['drake2011', 'bailey2015'] },
+        { s: 'guide', t: 'Advisors help you plan classes, check requirements and make sure credits will transfer. Let’s find out who at PBSC can give a reliable answer.', res: 'advising' }],
+      then: [{ s: 'sofia', m: 'neutral', t: 'Classes that count for both. Then I’m not wasting credits while I decide.' },
+        { s: 'sofia', m: 'hopeful', t: 'I’m writing that question down right now so I don’t chicken out.' }],
+      step: 'Sofia is meeting her advisor with two options and one clear question.' },
+    { id: 'pick', fit: 'miss', t: 'Just pick one. You can always switch later.',
+      r: [{ s: 'sofia', m: 'worried', t: 'Just… pick? Like, flip a coin?' }],
+      g: [{ s: 'guide', t: 'Switching is possible, but it can cost extra classes, time and money. A little planning now saves that.', src: ['bailey2015'] },
+        { s: 'guide', t: 'Sofia doesn’t need the perfect answer today. She needs better information. Where could she get it?' }] },
+    { id: 'easy', fit: 'partial', t: 'Take easy classes this term so your GPA stays high.',
+      r: [{ s: 'sofia', m: 'neutral', t: 'More bowling. I love that for me.' }],
+      g: [{ s: 'guide', t: 'A good GPA matters. But easy classes that don’t count toward her degree still cost her time and money.' },
+        { s: 'guide', t: 'The fix isn’t harder or easier classes. It’s knowing which classes count. Who could tell her?' }] }
+  ] },
+  res: ['advising', 'career-assess', 'bls']
+});
