@@ -59,6 +59,16 @@
     const rest = shuffle(pick.filter(id => id !== first), r);
     return { seed: seed >>> 0, ids: [first, ...rest] };
   }
+  // A new story (no story code) that opens with a friend who hasn't opened the last few stories.
+  // recent: friend ids that opened recent stories, newest first. Story codes still replay exactly.
+  function freshPlan(opts, recent = [], seedFn = newSeed, tries = 80) {
+    let p = null;
+    for (let k = 0; k < tries; k++) {
+      p = plan(seedFn(), opts);
+      if (!recent.includes(db.scenarios[p.ids[0]].who)) break;
+    }
+    return p;
+  }
   // One Claw on its own, for a shared link. A named person wins if they have a scenario there.
   function single(clawId, seed, who, opts) {
     const ids = (byClaw(opts)[clawId] || []);
@@ -74,5 +84,5 @@
     return sc.advise.opts.filter(o => !o.needs || [].concat(o.needs).some(n => asked.has(n)));
   }
 
-  PC.story = { rng, newSeed, code, parseCode, shuffle, eligible, byClaw, combos, plan, single, fill, visibleOptions };
+  PC.story = { rng, newSeed, code, parseCode, shuffle, eligible, byClaw, combos, plan, freshPlan, single, fill, visibleOptions };
 })();

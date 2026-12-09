@@ -238,3 +238,20 @@ input[type=text] { width: 100%; font: 400 1rem var(--font); padding: 10px 12px; 
 .face img.facecrop { position: absolute; width: 270%; max-width: none; left: 50%; top: -1%; transform: translateX(-50%); }
 /* Portraits stay fully solid through head and shoulders; only the chest and arms fade into the scene. */
 .fig img { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.72) 80%, rgba(0,0,0,.2) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 58%, rgba(0,0,0,.72) 80%, rgba(0,0,0,.2) 100%); }
+
+/* ---------- brand pack: review notice and guide art (off in the open edition) ---------- */
+.review-notice { grid-row: 1; margin: 0; padding: 5px max(12px, env(safe-area-inset-right)) 5px max(12px, env(safe-area-inset-left)); background: #FFD54A; color: #1A1400; border-bottom: 2px solid #1A1400; font-size: .8rem; line-height: 1.3; text-align: center; position: relative; z-index: 5; }
+.app.has-notice { grid-template-rows: auto auto minmax(0, 1fr); }
+.app.has-notice .bar { grid-row: 2; }
+.app.has-notice .stage { grid-row: 3; }
+.dlg-notice { margin: 0; padding: 4px 18px; background: #FFD54A; color: #1A1400; font-size: .78rem; font-weight: 600; line-height: 1.3; text-align: center; }
+.face img.gface { width: 100%; height: 100%; object-fit: cover; }
+.fig.guidefig img { height: auto; max-height: 100%; }
+.tcard.badged { position: relative; }
+.tbadge { position: absolute; top: -66px; right: 14px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: var(--tint); border: 3px solid #FFF; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+@media (max-height: 520px) {
+  .tbadge { width: 56px; height: 56px; top: 8px; right: 10px; }
+  .review-notice { padding-top: 2px; padding-bottom: 2px; font-size: .74rem; }
+  /* short screens: drop the routine 'link checked' date (a stale-link warning still shows) */
+  .panel-in .checked:not(.stale) { display: none; }
+}

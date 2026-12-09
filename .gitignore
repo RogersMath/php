@@ -1,3 +1,6 @@
 __pycache__/
 .DS_Store
 node_modules/
+# college brand packs and branded builds are never published here
+brand/
+brand-*/

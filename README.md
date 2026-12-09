@@ -8,7 +8,7 @@ An independent project by Jesse Rogers. It is not an official Palm Beach State C
 
 Open `index.html` from any static host (GitHub Pages works as is). Nothing to build or install.
 
-- Full story: five friends, one for each Paw, with a different cast and order each time.
+- Full story: five friends, one for each Paw, with a different cast and order each time. A new story never opens with a friend who opened one of the last four.
 - One Paw: `index.html#paw-learning` (also `purpose`, `persistence`, `connection`, `opportunity`). Add a name to pick the friend: `#paw-learning-tuan`.
 - Replay a story: `index.html#story-CODE`, using the story code shown in the menu.
 
@@ -22,6 +22,7 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `js/story.js` | Seeded randomness and cast selection (no DOM, so the validator can run it) |
 | `js/app.js` | Screens, encounters, menus, saved progress, no-scroll fitting |
 | `data/config.js` | Guide placeholder and portrait switch |
+| `data/brand.js` | Brand pack slot. `PC.brand(null)` here: the open edition carries no college marks |
 | `data/claws.js` | The five Paws, reflection prompts, instructor notes |
 | `data/characters.js` | The eight friends |
 | `data/scenarios/*.js` | One file per conversation |
@@ -29,7 +30,8 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `data/research.js` | Research library in AMA style, with limits and a design hypothesis |
 | `css/style.css` | Look and layout |
 | `art/` | Title painting, campus scenes, portraits (`portraits/pc_<id>_<mood>.webp`), Paw emblems |
-| `tools/validate.js` | Content and generator checks |
+| `tools/validate.js` | Content and generator checks (`node tools/validate.js <build>` also checks a branded build) |
+| `tools/apply-brand.py` | Lays a brand pack over a copy of the game |
 | `tests/e2e.py` | Browser checks at five screen sizes, keyboard-only, axe-core |
 
 ## Checks
@@ -51,6 +53,18 @@ The validator confirms: every resource is verified, every citation exists, no ph
 ## Art
 
 Each friend has four painted portraits in `art/portraits/` named `pc_<id>_<mood>.webp` (moods: neutral, worried, doubtful, hopeful). Each conversation has a campus scene in `art/scenes/` (`<scene>_wide.webp` and `<scene>_tall.webp`), set by the scenario's `scene` field. If an image is missing, the game falls back to emoji, and `portraits: false` in `data/config.js` turns portraits off. The guide stays a placeholder until the college approves its own mascot artwork.
+
+## Brand packs
+
+A college can see the game in its own colors without changing this repository. A brand pack is a folder with `brand.js` (a `PC.brand({...})` call) and an `art/` folder. It can rename the guide and give it art, replace shared text, and carry a review notice. When a notice is set, it shows as a strip on every screen and inside every dialog.
+
+```
+python3 tools/apply-brand.py path/to/brand-pack path/to/out-folder pbsc
+node tools/validate.js path/to/out-folder
+PHP_ROOT=path/to/out-folder python3 tests/e2e.py path/to/axe.min.js
+```
+
+Brand packs stay out of this repository. A college's name, mascot and logos are not covered by the project's open licenses.
 
 ## Publish on GitHub Pages
 

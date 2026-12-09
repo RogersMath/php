@@ -15,6 +15,9 @@
   PC.scenario = s => { PC.db.scenarios[s.id] = s; };
   PC.configure = o => Object.assign(PC.db.config, o);
   PC.texts = o => Object.assign(PC.db.text, o);
+  // Optional college brand pack (data/brand.js). null = the open edition with no college marks.
+  // A pack may rename the guide, add art, replace shared text and carry a review notice shown on every screen.
+  PC.brand = b => { PC.db.brand = b || null; if (b && b.texts) Object.assign(PC.db.text, b.texts); };
   if (typeof document === 'undefined') return; // data-only load (validator)
 
   // ---------- DOM helper ----------
@@ -166,6 +169,7 @@
       const body = h('div', { class: 'dlg-body' }, kids);
       dlg.replaceChildren(h('div', { class: 'dlg-in' },
         h('div', { class: 'dlg-head' }, h2, x),
+        PC.notice ? h('p', { class: 'dlg-notice', role: 'note' }, PC.notice) : null,
         o.tabs ? o.tabs : null, body,
         (nav || o.foot) ? h('div', { class: 'dlg-foot' }, nav, o.foot || null) : null));
       return { body, h2 };

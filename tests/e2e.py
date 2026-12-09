@@ -5,7 +5,7 @@ saved-progress resume, console errors. Usage: python3 tests/e2e.py [axe.min.js p
 import sys, os, json, subprocess, time, socket
 from playwright.sync_api import sync_playwright
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('PHP_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # PHP_ROOT: test a branded build
 AXE = sys.argv[1] if len(sys.argv) > 1 else None
 OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/pc-shots'
 os.makedirs(OUT, exist_ok=True)

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-/* Content and generator checks for Panthers Help Panthers. Run: node tools/validate.js
+/* Content and generator checks for Panthers Help Panthers. Run: node tools/validate.js [build folder]
+   (no folder = this repository; give a branded build folder to check its brand pack too)
    Loads the same data files the game loads (order taken from index.html) in a sandbox, then checks
    references, sensitivity, text limits, placeholders, Paw coverage and the seeded story generator. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const root = path.join(__dirname, '..');
+const root = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]).filter(s => !s.endsWith('app.js'));
 const ctx = { console }; ctx.window = ctx; ctx.crypto = require('crypto').webcrypto;
@@ -140,11 +141,31 @@ db.scenarios.__probe = { id: '__probe', claw: 'learning', who: 'tuan', level: 's
 if (ST.combos({ sensitive: true }).some(c => c.includes('__probe'))) err('Sensitive gating: unapproved scenario reachable');
 delete db.scenarios.__probe;
 
+// replay variety: with the last 4 openers avoided, 5 new stories in a row open with 5 different friends
+{ let ok = 0; const trials = 200;
+  for (let t = 0; t < trials; t++) {
+    const r = ST.rng(1000 + t), seedFn = () => (r() * 4294967296) >>> 0, recent = [], openers = [];
+    for (let k = 0; k < 5; k++) { const w = db.scenarios[ST.freshPlan({}, recent, seedFn).ids[0]].who; openers.push(w); recent.unshift(w); recent.splice(4); }
+    if (new Set(openers).size === 5) ok++;
+  }
+  if (ok < trials) err(`Replay variety: only ${ok} of ${trials} runs of 5 stories had 5 different openers`);
+  if (ST.plan(12345, {}).ids.join() !== ST.plan(12345, {}).ids.join()) err('Story codes must replay exactly');
+}
+// brand pack (branded builds only): notice, guide art and names must be present
+const brand = db.brand;
+if (brand) {
+  if (!brand.notice || !/not cleared for distribution/i.test(brand.notice)) err('Brand pack: notice must say it is not cleared for distribution');
+  for (const k of ['name', 'role', 'avatar', 'figure']) if (!brand.guide || !brand.guide[k]) err('Brand pack: guide.' + k + ' missing');
+  for (const k of ['avatar', 'figure']) if (brand.guide && brand.guide[k] && !fs.existsSync(path.join(root, brand.guide[k]))) err('Brand pack: missing file ' + brand.guide[k]);
+  if (JSON.stringify(db.text).includes('placeholder')) err('Brand pack: shared text still calls the guide a placeholder');
+}
+
 // ---- report ----
 const words = Object.values(db.scenarios).reduce((n, sc) => n + JSON.stringify(sc).split(/\s+/).length, 0);
 console.log(`Panthers Help Panthers content check: ${Object.keys(db.scenarios).length} scenarios, ${chars.length} characters, ${Object.keys(db.resources).length} resources, ${Object.keys(db.research).length} sources`);
 console.log(`Generator: ${combos.length} valid casts, all reached; primary friend counts over 5000 seeds: ` + Object.entries(primaries).map(([k, v]) => k + ' ' + v).join(', '));
 console.log(`Approx. words of scenario content: ${words}`);
+console.log(brand ? `Brand pack: ${brand.id}, guide ${brand.guide.name}` : 'Open edition: no brand pack');
 warns.forEach(w => console.log('WARN  ' + w));
 errors.forEach(e => console.log('ERROR ' + e));
 console.log(errors.length ? `FAILED with ${errors.length} error(s)` : 'PASSED');

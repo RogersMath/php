@@ -7,6 +7,10 @@
   const { h, icon, btn, screen, openDialog, closeDialog, play, say, store, S } = PC;
   const cfg = () => db.config;
   const T = k => db.text[k];
+  const B = () => db.brand || null;
+  // the guide: config placeholder, replaced by the brand pack's guide when one is loaded
+  const G = () => Object.assign({}, cfg().guide, (B() && B().guide) || {});
+  const RECENT_OPENERS = 4;
   const ch = id => db.chars[id];
   const clawOf = id => db.claws[id];
   const MOOD_BADGE = { neutral: '🙂', worried: '😟', doubtful: '🤨', hopeful: '😊' };
@@ -34,7 +38,7 @@
   function paginate(arr, n) { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out.length ? out : [[]]; }
   const hash = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
   function vars(extra) {
-    const v = { friend: enc && enc.sc && ch(enc.sc.who) ? ch(enc.sc.who).short : '', ref: enc && enc.ref ? enc.ref : '', guide: cfg().guide.name };
+    const v = { friend: enc && enc.sc && ch(enc.sc.who) ? ch(enc.sc.who).short : '', ref: enc && enc.ref ? enc.ref : '', guide: G().name };
     if (run && run.ids && run.ids[0]) v.primary = ch(db.scenarios[run.ids[0]].who).short;
     if (run && run.helped != null) v.count = run.helped;
     return Object.assign(v, extra || {});
@@ -85,7 +89,7 @@
   function updateBar() {
     const bar = PC.bar; if (!bar) return;
     const brand = h('button', { class: 'brand', type: 'button', 'aria-label': 'Panthers Help Panthers title screen', onclick: () => { play('tap'); home(); } },
-      h('span', { class: 'paw', 'aria-hidden': 'true' }, cfg().guide.emoji), h('span', { class: 'bname' }, 'Panthers Help Panthers'));
+      h('span', { class: 'paw', 'aria-hidden': 'true' }, '🐾'), h('span', { class: 'bname' }, 'Panthers Help Panthers'));
     let prog = h('div', { class: 'prog' });
     if (run) {
       const n = run.ids.length, i = enc && enc.i != null ? enc.i : run.i;
@@ -114,11 +118,24 @@
     }
     return h('div', { class: 'fig' }, medal());
   }
+  function guideFace() {
+    const box = h('span', { class: 'face', 'aria-hidden': 'true' });
+    if (!G().avatar) { box.append(G().emoji); return box; }
+    const img = h('img', { class: 'gface', src: G().avatar, alt: '', decoding: 'async' });
+    img.addEventListener('error', () => img.replaceWith(G().emoji), { once: true });
+    box.append(img); return box;
+  }
+  // the guide in full, for the lines where the guide is the one on screen (the welcome and the finale)
+  function guideFigure() {
+    const img = h('img', { src: G().figure, alt: '', decoding: 'async' });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    return h('div', { class: 'fig guidefig' }, img);
+  }
   function whoRow(s) {
     if (s === 'narrator') return h('div', { class: 'who narr' }, h('span', { class: 'wn' }, h('b', null, 'Scene')));
     if (s === 'you') return h('div', { class: 'who you' }, h('span', { class: 'face' }, icon('ask')), h('span', { class: 'wn' }, h('b', null, 'You'), h('span', null, 'Your turn')));
-    if (s === 'guide') return h('div', { class: 'who guide' }, h('span', { class: 'face', 'aria-hidden': 'true' }, cfg().guide.emoji),
-      h('span', { class: 'wn' }, h('b', null, cfg().guide.name), h('span', null, cfg().guide.role)));
+    if (s === 'guide') return h('div', { class: 'who guide' }, guideFace(),
+      h('span', { class: 'wn' }, h('b', null, G().name), h('span', null, G().role)));
     const c = ch(s);
     const role = enc && enc.sc && enc.sc.claw ? 'Friend · ' + clawOf(enc.sc.claw).name + ' Paw' : 'Friend';
     return h('div', { class: 'who' }, face(s), h('span', { class: 'wn' }, h('b', null, c.short), h('span', null, role)));
@@ -129,7 +146,8 @@
     const line = beat.t ? h('p', { class: 'line' + (s === 'narrator' ? ' narr' : ''), tabindex: '-1', 'data-focus': '' }, fill(beat.t)) : null;
     if (line && o.onEnter) line.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play('tap'); o.onEnter(); } });
     const sheet = h('section', { class: 'sheet glass', 'aria-label': 'Conversation' }, whoRow(s), line, body || null, acts || null);
-    const cast = h('div', { class: 'cast' + (s === friend ? '' : ' dim') }, figure(friend, enc.mood));
+    const onStage = beat.fig === 'guide' && G().figure;
+    const cast = h('div', { class: 'cast' + (onStage || s === friend ? '' : ' dim') }, onStage ? guideFigure() : figure(friend, enc.mood));
     screen(h('div', { class: 'scene' + (o.choosing ? ' choosing' : '') }, cast, sheet));
     fit(sheet, sheet.querySelector('ul.opts'), 'Choices');
   }
@@ -170,7 +188,7 @@
     if (nextSc && nextSc.scene) PC.preload(['art/scenes/' + nextSc.scene + '_wide.webp', 'art/scenes/' + nextSc.scene + '_tall.webp']);
     const intro = sc.intro.slice();
     if (enc.ref && sc.meet) intro.splice(1, 0, sc.meet);
-    const pre = !run.introDone ? T('guideIntro') : [];
+    const pre = !run.introDone ? T('guideIntro').map(b => Object.assign({ fig: 'guide' }, b)) : [];
     talk([...pre, ...intro], () => { run.introDone = true; save(); askMenu(); });
   }
   function askMenu() {
@@ -224,7 +242,7 @@
       h(headingLevel, null, r.name),
       brief ? h('p', null, r.unit) : h('p', null, r.blurb),
       reslink(r),
-      h('p', { class: 'checked' }, 'Link checked ' + fmtDate(r.verified) + (stale ? '. This page may have changed since; the official site is always current.' : '.')));
+      h('p', { class: 'checked' + (stale ? ' stale' : '') }, 'Link checked ' + fmtDate(r.verified) + (stale ? '. This page may have changed since; the official site is always current.' : '.')));
   }
   function resourcesScreen() {
     const ids = [...new Set([...(enc.sc.res || [])])].filter(id => db.resources[id] && db.resources[id].status === 'verified');
@@ -275,7 +293,7 @@
     const first = db.scenarios[run.ids[0]];
     enc = { i: run.ids.length - 1, sc: { who: first.who, claw: null }, asked: new Set(), tried: new Set(), notes: [], found: new Set(), mood: 'hopeful', log: [] };
     updateBar(); PC.setScene('courtyard');
-    talk(T('finale').map(b => (b.s === '{primary}' ? Object.assign({}, b, { s: first.who }) : b)), summaryScreen);
+    talk(T('finale').map(b => (b.s === '{primary}' ? Object.assign({}, b, { s: first.who }) : b.s === 'guide' ? Object.assign({ fig: 'guide' }, b) : b)), summaryScreen);
   }
   function summaryScreen() {
     if (!run || !run.results) return home();
@@ -317,8 +335,14 @@
   // ---------- starting points ----------
   function startFull(seed) {
     const go = () => {
-      const s = seed != null ? seed : ST.newSeed();
-      const p = ST.plan(s, { sensitive: S.sensitive });
+      const opts = { sensitive: S.sensitive };
+      let p;
+      if (seed != null) p = ST.plan(seed, opts);
+      else {
+        const recent = store.get('openers', []);
+        p = ST.freshPlan(opts, recent);
+        store.set('openers', [db.scenarios[p.ids[0]].who, ...recent.filter(w => w !== db.scenarios[p.ids[0]].who)].slice(0, RECENT_OPENERS));
+      }
       run = { mode: 'full', seed: p.seed, ids: p.ids, i: 0, results: [], introDone: false, done: false, v: 1 };
       save(); encounter(0);
     };
@@ -348,7 +372,8 @@
     const saved = loadRun();
     run = null; updateBar(); PC.setScene(null);
     const cont = saved && !saved.done ? btn('Continue: friend ' + (saved.i + 1) + ' of 5', resume, { kind: 'go', icon: 'next' }) : null;
-    screen(h('div', { class: 'title' }, h('div', { class: 'tcard' },
+    const badge = B() && G().avatar ? h('img', { class: 'tbadge', src: G().avatar, alt: '', 'aria-hidden': 'true' }) : null;
+    screen(h('div', { class: 'title' }, h('div', { class: 'tcard' + (badge ? ' badged' : '') }, badge,
       h('h1', { class: 'display' }, 'Panthers Help Panthers'),
       h('p', { class: 'lede' }, 'Help five friends get unstuck at college. Ask good questions, give honest advice, and find out who at PBSC can help.'),
       h('div', { class: 'vstack tacts' },
@@ -359,7 +384,7 @@
         btn('For instructors', openInstructors, { kind: 'plain' }),
         btn('About', openAbout, { kind: 'plain' }),
         btn('Settings', openSettings, { kind: 'plain' })),
-      h('p', { class: 'fine' }, 'An independent, open project. Not an official Palm Beach State College product.'))), { home: true });
+      h('p', { class: 'fine' }, (B() && B().fine) || 'An independent, open project. Not an official Palm Beach State College product.'))), { home: true });
   }
 
   // ---------- dialogs ----------
@@ -384,7 +409,7 @@
         : [h('p', null, 'No resources yet. When the conversation points to an official PBSC page, it lands here.')];
     } else {
       const log = enc && enc.log ? enc.log : [];
-      blocks = log.length ? log.map(l => h('p', { class: 'logline' }, h('b', null, l.s === 'guide' ? cfg().guide.name + ': ' : (ch(l.s) ? ch(l.s).short + ': ' : '')), l.t))
+      blocks = log.length ? log.map(l => h('p', { class: 'logline' }, h('b', null, l.s === 'guide' ? G().name + ': ' : (ch(l.s) ? ch(l.s).short + ': ' : '')), l.t))
         : [h('p', null, 'The conversation will show up here.')];
     }
     openDialog('Notebook', blocks, { tabs: tabbar, pack: true, page: tab === 'log' ? 999 : 0 });
@@ -459,7 +484,7 @@
       research.map(researchBlocks),
       BREAK, h('h3', null, 'Official resources in the game'), h('p', null, 'Each link was checked by hand. Dialogue never repeats hours, deadlines or eligibility rules, since those change.'),
       resources.map(r => h('div', { class: 'reslist compact' }, resCard(r, 'h3', 'div', true))),
-      BREAK, h('h3', null, 'Credits and license'), A.credits.map(p => h('p', null, p))], { pack: true });
+      BREAK, h('h3', null, 'Credits and license'), A.credits.map(p => h('p', null, p)), B() && B().credits ? B().credits.map(p => h('p', null, p)) : null], { pack: true });
   }
 
   // ---------- routing and boot ----------
@@ -472,8 +497,16 @@
     if (parts[0] === 'story') { const s = ST.parseCode(parts[1]); if (s != null) { run = null; return startFull(s); } }
     home();
   }
+  // brand review notice: a strip on every screen, and a line inside every dialog
+  function addNotice() {
+    if (!B() || !B().notice) return;
+    PC.notice = B().notice;
+    const strip = h('p', { class: 'review-notice', role: 'note' }, h('b', null, 'Review copy. '), B().notice);
+    PC.bar.parentNode.classList.add('has-notice');
+    PC.bar.before(strip);
+  }
   window.addEventListener('hashchange', route);
-  PC.boot({ art: { tall: 'art/tall.webp', wide: 'art/wide.webp' }, ready: route });
+  PC.boot({ art: { tall: 'art/tall.webp', wide: 'art/wide.webp' }, ready: () => { addNotice(); route(); } });
   // test hook: lets automated tests read state; never used by the game itself
   PC.debug = { get run() { return run; }, get enc() { return enc; } };
 })();
