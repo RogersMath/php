@@ -6,6 +6,6 @@ Suggested attribution: "Panthers Help Panthers by Jesse Rogers (learnwithjesse),
 
 ## Not covered
 
-- Palm Beach State College names, trademarks, logos, mascot (including Palmer) and other institutional branding. All rights stay with the college. Any use of them in this project needs the college's approval.
+- Palm Beach State College names, trademarks, logos, mascot (including Palmer) and other institutional branding, including everything in `brand/pbsc/` and the brand text in `data/brand.js`. All rights stay with the college. They appear in this review copy pending the college's brand approval.
 - Content on linked official websites, which belongs to its owners.
 - Third-party assets listed in `ATTRIBUTION.md`, which keep their own licenses.

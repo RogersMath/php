@@ -157,6 +157,7 @@ if (brand) {
   if (!brand.notice || !/not cleared for distribution/i.test(brand.notice)) err('Brand pack: notice must say it is not cleared for distribution');
   for (const k of ['name', 'role', 'avatar', 'figure']) if (!brand.guide || !brand.guide[k]) err('Brand pack: guide.' + k + ' missing');
   for (const k of ['avatar', 'figure']) if (brand.guide && brand.guide[k] && !fs.existsSync(path.join(root, brand.guide[k]))) err('Brand pack: missing file ' + brand.guide[k]);
+  if (brand.logo && (!brand.logo.alt || !fs.existsSync(path.join(root, brand.logo.src)))) err('Brand pack: logo file or alt text missing');
   if (JSON.stringify(db.text).includes('placeholder')) err('Brand pack: shared text still calls the guide a placeholder');
 }
 

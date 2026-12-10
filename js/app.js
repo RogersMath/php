@@ -103,7 +103,8 @@
     const notes = h('button', { class: 'rbtn', type: 'button', 'aria-label': 'Notebook, ' + nNotes + (nNotes === 1 ? ' note' : ' notes'), onclick: () => { play('tap'); openNotebook(); } },
       icon('book'), h('span', { class: 'count', 'aria-hidden': 'true' }, String(nNotes)));
     const menu = h('button', { class: 'rbtn', type: 'button', 'aria-label': 'Menu', onclick: () => { play('tap'); openMenu(); } }, icon('menu'));
-    bar.replaceChildren(brand, prog, run ? notes : null, menu);
+    const logo = B() && B().logo ? h('img', { class: 'blogo', src: B().logo.src, alt: B().logo.alt }) : null;
+    bar.replaceChildren(brand, prog, logo, run ? notes : null, menu);
   }
 
   // ---------- the conversation scene ----------
@@ -373,7 +374,8 @@
     run = null; updateBar(); PC.setScene(null);
     const cont = saved && !saved.done ? btn('Continue: friend ' + (saved.i + 1) + ' of 5', resume, { kind: 'go', icon: 'next' }) : null;
     const badge = B() && G().avatar ? h('img', { class: 'tbadge', src: G().avatar, alt: '', 'aria-hidden': 'true' }) : null;
-    screen(h('div', { class: 'title' }, h('div', { class: 'tcard' + (badge ? ' badged' : '') }, badge,
+    const tlogo = B() && B().logo ? h('img', { class: 'tlogo', src: B().logo.src, alt: B().logo.alt }) : null;
+    screen(h('div', { class: 'title' }, h('div', { class: 'tcard' + (badge || tlogo ? ' badged' : '') }, tlogo, badge,
       h('h1', { class: 'display' }, 'Panthers Help Panthers'),
       h('p', { class: 'lede' }, 'Help five friends get unstuck at college. Ask good questions, give honest advice, and find out who at PBSC can help.'),
       h('div', { class: 'vstack tacts' },
@@ -478,6 +480,7 @@
     const research = Object.values(db.research).sort((a, b) => (a.kind === 'hypothesis') - (b.kind === 'hypothesis') || a.title.localeCompare(b.title));
     const resources = Object.values(db.resources).sort((a, b) => a.name.localeCompare(b.name));
     openDialog('About Panthers Help Panthers', [
+      B() && B().logo ? h('img', { class: 'alogo', src: B().logo.src, alt: B().logo.alt }) : null,
       h('h3', null, 'What this is'), A.what.map(p => h('p', null, p)),
       BREAK, h('h3', null, 'Privacy and access'), A.privacy.map(p => h('p', null, p)),
       BREAK, h('h3', null, 'Research behind it'), h('p', null, 'Each source below says what it found, where it falls short, and how the game uses it. The last one is an idea the game still needs to test.'),

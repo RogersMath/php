@@ -249,7 +249,12 @@ input[type=text] { width: 100%; font: 400 1rem var(--font); padding: 10px 12px; 
 .fig.guidefig img { height: auto; max-height: 100%; }
 .tcard.badged { position: relative; }
 .tbadge { position: absolute; top: -66px; right: 14px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: var(--tint); border: 3px solid #FFF; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.tlogo { position: absolute; top: -70px; left: 10px; height: 58px; width: auto; max-width: calc(100% - 120px); object-fit: contain; object-position: left center; filter: drop-shadow(0 4px 10px rgba(0,0,0,.16)); }
+.blogo { flex: none; height: 34px; width: auto; }
+@media (max-width: 1099px) { .blogo { display: none; } }
+.alogo { display: block; width: min(100%, 320px); height: auto; margin: 0 0 10px; }
 @media (max-height: 520px) {
+  .tlogo { display: none; }
   .tbadge { width: 56px; height: 56px; top: 8px; right: 10px; }
   .review-notice { padding-top: 2px; padding-bottom: 2px; font-size: .74rem; }
   /* short screens: drop the routine 'link checked' date (a stale-link warning still shows) */

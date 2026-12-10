@@ -4,6 +4,9 @@ A free, open story game about helping college friends get unstuck. Players liste
 
 An independent project by Jesse Rogers. It is not an official Palm Beach State College product.
 
+> **Review copy. This version is not cleared for distribution. PBSC brand approval pending.**
+> It carries Palmer and the college's logo so college leaders can see what an official version would look like. The game shows the same notice on every screen.
+
 ## Play
 
 Open `index.html` from any static host (GitHub Pages works as is). Nothing to build or install.
@@ -22,7 +25,8 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `js/story.js` | Seeded randomness and cast selection (no DOM, so the validator can run it) |
 | `js/app.js` | Screens, encounters, menus, saved progress, no-scroll fitting |
 | `data/config.js` | Guide placeholder and portrait switch |
-| `data/brand.js` | Brand pack slot. `PC.brand(null)` here: the open edition carries no college marks |
+| `data/brand.js` | Active brand pack: currently the PBSC review pack (Palmer, logo, review notice). `PC.brand(null)` gives the open edition |
+| `brand/pbsc/` | PBSC review art: Palmer and the college logo. Not covered by the open licenses |
 | `data/claws.js` | The five Paws, reflection prompts, instructor notes |
 | `data/characters.js` | The eight friends |
 | `data/scenarios/*.js` | One file per conversation |
@@ -30,8 +34,7 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `data/research.js` | Research library in AMA style, with limits and a design hypothesis |
 | `css/style.css` | Look and layout |
 | `art/` | Title painting, campus scenes, portraits (`portraits/pc_<id>_<mood>.webp`), Paw emblems |
-| `tools/validate.js` | Content and generator checks (`node tools/validate.js <build>` also checks a branded build) |
-| `tools/apply-brand.py` | Lays a brand pack over a copy of the game |
+| `tools/validate.js` | Content and generator checks, including the brand pack |
 | `tests/e2e.py` | Browser checks at five screen sizes, keyboard-only, axe-core |
 
 ## Checks
@@ -56,15 +59,11 @@ Each friend has four painted portraits in `art/portraits/` named `pc_<id>_<mood>
 
 ## Brand packs
 
-A college can see the game in its own colors without changing this repository. A brand pack is a folder with `brand.js` (a `PC.brand({...})` call) and an `art/` folder. It can rename the guide and give it art, replace shared text, and carry a review notice. When a notice is set, it shows as a strip on every screen and inside every dialog.
+The college branding sits in one swappable layer, so the game itself stays the same. `data/brand.js` makes one `PC.brand({...})` call. It can rename the guide and give it art, add a logo, replace shared text and set a review notice. When a notice is set, it shows as a strip on every screen and inside every dialog.
 
-```
-python3 tools/apply-brand.py path/to/brand-pack path/to/out-folder pbsc
-node tools/validate.js path/to/out-folder
-PHP_ROOT=path/to/out-folder python3 tests/e2e.py path/to/axe.min.js
-```
-
-Brand packs stay out of this repository. A college's name, mascot and logos are not covered by the project's open licenses.
+- **This version:** the PBSC review pack, with Palmer, the college's America 250 logo and the notice "This version is not cleared for distribution. PBSC brand approval pending."
+- **Open edition:** replace the contents of `data/brand.js` with `PC.brand(null);` and delete `brand/pbsc/`. Nothing else changes.
+- **Once PBSC approves:** remove `notice` from `data/brand.js`, and the strip and dialog lines disappear.
 
 ## Publish on GitHub Pages
 
@@ -74,5 +73,5 @@ Settings → Pages → Build and deployment → Deploy from a branch → `main`,
 
 - Code: MIT (`LICENSE`).
 - Original story text and educational content: CC BY 4.0 (`LICENSE-CONTENT.md`).
-- Palm Beach State College names, trademarks, logos and mascot are excluded from both licenses. All rights stay with the college.
+- Palm Beach State College names, trademarks, logos and mascot (Palmer), including everything in `brand/pbsc/` and the brand text in `data/brand.js`, are excluded from both licenses. All rights stay with the college.
 - See `ATTRIBUTION.md` for fonts and art.
