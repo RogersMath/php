@@ -16,7 +16,7 @@ PC.brand({
   texts: {
     guideIntro: [
       { s: 'guide', t: 'Hi, I’m Palmer! You don’t need to know everything about college to help a friend. You need to care, ask good questions and know where to look.' },
-      { s: 'guide', t: 'I’ll step in before any advice goes wrong. And when the real answer depends on PBSC’s rules, we’ll find the official source together.' }
+      { s: 'guide', t: 'I’ll step in before any advice goes wrong. And when the answer depends on PBSC’s rules, we’ll check with the people who make them.' }
     ],
     instructorsIntro: 'Panthers Help Panthers is a free, five-part story game. Students help classmates with real college problems, and Palmer, the PBSC panther, points them to official PBSC pages. Each Paw also works on its own.'
   }

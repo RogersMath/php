@@ -251,7 +251,7 @@
     const list = h('ul', { class: 'reslist' }, ids.map(id => resCard(db.resources[id])));
     const panel = h('div', { class: 'glass panel-in' },
       h('h1', { class: 'h' }, 'Who at PBSC can help'),
-      h('p', { class: 'lede res-lede' }, 'These are official college pages. Hours, deadlines and rules change, so the page itself is the place to check.'),
+      h('p', { class: 'lede res-lede' }, 'These are the college’s own pages. Hours, dates and rules can change, so always check the page itself.'),
       list, h('div', { class: 'acts' }, btn('Continue', reflectScreen, { kind: 'go', icon: 'next' })));
     screen(h('div', { class: 'panel-screen' }, panel));
     fit(panel, list, 'Resources');
@@ -408,7 +408,7 @@
     } else if (tab === 'res') {
       const ids = allFound();
       blocks = ids.length ? ids.map(id => h('div', { class: 'reslist compact' }, resCard(db.resources[id], 'h3', 'div')))
-        : [h('p', null, 'No resources yet. When the conversation points to an official PBSC page, it lands here.')];
+        : [h('p', null, 'Nothing yet. When someone points you to a PBSC page, it shows up here.')];
     } else {
       const log = enc && enc.log ? enc.log : [];
       blocks = log.length ? log.map(l => h('p', { class: 'logline' }, h('b', null, l.s === 'guide' ? G().name + ': ' : (ch(l.s) ? ch(l.s).short + ': ' : '')), l.t))
@@ -436,7 +436,7 @@
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: S.calm || null, onchange: e => PC.setSetting('calm', e.target.checked) }), 'Reduce motion'),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: S.large || null, onchange: e => PC.setSetting('large', e.target.checked) }), 'Larger text'),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: S.sensitive || null, 'aria-describedby': 'pc-sens', onchange: e => PC.setSetting('sensitive', e.target.checked) }), 'Include sensitive topics'),
-      h('p', { class: 'small muted', id: 'pc-sens' }, 'Off by default. None are published yet. Future stories on harder topics will appear only after college specialists review them, and only if this is on.'),
+      h('p', { class: 'small muted', id: 'pc-sens' }, 'Off to start. There are none yet. Stories about harder topics will show up only after college experts check them, and only if this is on.'),
       h('div', { class: 'acts left' }, btn('Clear saved data', confirmClear, { kind: 'plain' }))];
     openDialog('Settings', body);
   }

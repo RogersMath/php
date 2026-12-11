@@ -35,6 +35,8 @@ Static HTML, CSS and plain JavaScript. No framework, no build step, no accounts,
 | `css/style.css` | Look and layout |
 | `art/` | Title painting, campus scenes, portraits (`portraits/pc_<id>_<mood>.webp`), Paw emblems |
 | `tools/validate.js` | Content and generator checks, including the brand pack |
+| `tools/readability.py` | Reading-level check for every line a student reads: grade 4 to 6, plain words, no subject jargon (`pip install cmudict`) |
+| `tools/dump-text.js`, `tools/dale-chall-words.txt` | Used by the reading check: all student-facing text, and the Dale-Chall list of words most 4th graders know |
 | `tests/e2e.py` | Browser checks at five screen sizes, keyboard-only, axe-core |
 
 ## Checks

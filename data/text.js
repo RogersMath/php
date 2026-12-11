@@ -2,7 +2,7 @@
 PC.texts({
   guideIntro: [
     { s: 'guide', t: 'Hi. I’m your guide. You don’t need to know everything about college to help a friend. You need to care, ask good questions and know where to look.' },
-    { s: 'guide', t: 'I’ll step in before any advice goes wrong. And when the real answer depends on PBSC’s rules, we’ll find the official source together.' }
+    { s: 'guide', t: 'I’ll step in before any advice goes wrong. And when the answer depends on PBSC’s rules, we’ll check with the people who make them.' }
   ],
   finale: [
     { s: 'narrator', t: 'A few weeks later.' },
@@ -21,8 +21,8 @@ PC.texts({
   ],
   about: {
     what: [
-      'Panthers Help Panthers is a story game about helping a friend through college. You don’t play a character with a name or a backstory. You just care, ask questions and help.',
-      'It is an independent, open project by Jesse Rogers. It is not an official Palm Beach State College product, and it doesn’t speak for the college. Links go to official college pages, which are always the final word.',
+      'Panthers Help Panthers is a story game about helping friends through college. You don’t play a made-up character. You’re just you: you care, ask questions and help.',
+      'Jesse Rogers made this game on his own, and anyone can use it for free. It is not an official Palm Beach State College product, and it doesn’t speak for the college. The links go to the college’s own pages, which always have the final word.',
       'The guide is a placeholder. With the college’s approval, it could become Palmer, along with college branding.'
     ],
     privacy: [
